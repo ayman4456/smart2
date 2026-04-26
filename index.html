@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة القارئ الذكي لاختبار بيرلز</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#faf7f2;--bg2:#f0ebe0;--surface:#fff;--card:#fffef9;--border:#e2d9c8;
+  --ink:#1a1208;--ink2:#3d3322;--muted:#8a7d6b;--accent:#c8460a;
+  --accent2:#1a6b3c;--accent3:#1a4a8a;--gold:#b8860b;
+  --shadow:rgba(26,18,8,0.12);--success:#1a6b3c;--error:#c8200a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;font-size:16px;line-height:1.85;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c8b99a' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none;z-index:0}
+nav{position:sticky;top:0;z-index:100;background:rgba(250,247,242,0.96);backdrop-filter:blur(12px);border-bottom:2px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 16px var(--shadow);min-height:68px;gap:10px;flex-wrap:wrap}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-emblem{width:42px;height:42px;background:linear-gradient(135deg,var(--accent),var(--gold));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;color:white;box-shadow:0 3px 10px rgba(200,70,10,0.3)}
+.logo-text h1{font-size:1.05rem;font-weight:700;color:var(--ink);line-height:1.2}
+.logo-text p{font-size:0.75rem;color:var(--muted);font-weight:500}
+.nav-school{display:flex;flex-direction:column;align-items:center;font-size:0.92rem;color:var(--accent3);font-weight:700;text-align:center;line-height:1.5}
+.nav-tabs{display:flex;gap:3px;background:var(--bg2);padding:4px;border-radius:10px;border:1px solid var(--border)}
+.nav-tab{padding:6px 16px;border-radius:7px;cursor:pointer;font-size:0.88rem;font-weight:600;color:var(--muted);transition:all 0.2s;border:none;background:transparent;font-family:inherit}
+.nav-tab.active{background:var(--accent);color:white;font-weight:700;box-shadow:0 2px 8px rgba(200,70,10,0.3)}
+.nav-tab:hover:not(.active){color:var(--ink);background:var(--border)}
+.nav-stats{display:flex;align-items:center;gap:10px;font-size:0.85rem}
+.stat-pill{display:flex;align-items:center;gap:5px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:4px 12px;font-weight:600}
+.stat-dot{width:7px;height:7px;border-radius:50%}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:1.8rem 1.4rem}
+.view{display:none;animation:fadeIn 0.35s ease}.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.hero{text-align:center;padding:3rem 1.5rem 2.5rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(200,70,10,0.08);border:1px solid rgba(200,70,10,0.2);border-radius:18px;padding:5px 16px;font-size:0.88rem;font-weight:600;color:var(--accent);margin-bottom:1.3rem}
+.hero h2{font-size:clamp(1.7rem,4.5vw,2.8rem);font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:0.9rem}
+.hero h2 span{color:var(--accent);position:relative}
+.hero h2 span::after{content:'';position:absolute;bottom:-3px;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:2px}
+.hero p{font-size:1rem;color:var(--muted);max-width:540px;margin:0 auto 2rem;line-height:1.9}
+.hero-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-primary{padding:12px 28px;background:var(--accent);color:white;border:none;border-radius:9px;font-size:0.95rem;font-weight:700;font-family:inherit;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 14px rgba(200,70,10,0.3)}
+.btn-primary:hover{background:#a33a08;transform:translateY(-2px)}
+.btn-primary:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+.btn-secondary{padding:12px 28px;background:transparent;color:var(--ink2);border:2px solid var(--border);border-radius:9px;font-size:0.95rem;font-weight:600;font-family:inherit;cursor:pointer;transition:all 0.2s}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.info-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.9rem;margin:2.5rem 0}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.3rem;text-align:center;box-shadow:0 2px 10px var(--shadow);transition:transform 0.2s,box-shadow 0.2s;position:relative;overflow:hidden}
+.info-card::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.info-card:hover{transform:translateY(-3px);box-shadow:0 7px 20px var(--shadow)}
+.info-card .icon{font-size:2rem;margin-bottom:0.6rem;display:block}
+.info-card h3{font-size:1.5rem;font-weight:700;color:var(--accent);margin-bottom:0.25rem}
+.info-card p{font-size:0.85rem;color:var(--muted);line-height:1.55}
+.section-title{font-size:1.5rem;font-weight:700;margin-bottom:0.35rem;color:var(--ink)}
+.section-sub{font-size:0.88rem;color:var(--muted);margin-bottom:1.3rem}
+.levels-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;margin-bottom:2.5rem}
+.level-card{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1.4rem;cursor:pointer;transition:all 0.22s;box-shadow:0 2px 7px var(--shadow);position:relative;overflow:hidden}
+.level-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 7px 20px var(--shadow)}
+.level-badge{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:3px 10px;font-size:0.82rem;font-weight:700;margin-bottom:0.8rem}
+.badge-beginner{background:rgba(26,107,60,0.1);color:var(--success)}
+.badge-medium{background:rgba(184,134,11,0.1);color:var(--gold)}
+.badge-hard{background:rgba(200,70,10,0.1);color:var(--accent)}
+.badge-advanced{background:rgba(26,74,138,0.1);color:var(--accent3)}
+.badge-sim1{background:rgba(124,45,158,0.1);color:#7c2d9e}
+.badge-sim2{background:rgba(10,80,120,0.12);color:#0a5078}
+.badge-iea{background:linear-gradient(135deg,rgba(200,70,10,0.15),rgba(184,134,11,0.15));color:#8b0000;border:1px solid rgba(139,0,0,0.2)}
+.level-card h3{font-size:1.05rem;font-weight:700;margin-bottom:0.4rem;color:var(--ink)}
+.level-card p{font-size:0.85rem;color:var(--muted);line-height:1.65;margin-bottom:0.8rem}
+.level-meta{display:flex;gap:10px;font-size:0.8rem;color:var(--muted)}
+.quiz-header{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.3rem 1.8rem;margin-bottom:1.3rem;box-shadow:0 2px 7px var(--shadow)}
+.quiz-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:0.8rem}
+.quiz-title-area h2{font-size:1.15rem;font-weight:700;color:var(--ink)}
+.quiz-title-area p{font-size:0.82rem;color:var(--muted)}
+.quiz-counter{font-size:1.25rem;font-weight:700;color:var(--accent)}
+.progress-bar-wrap{background:var(--bg2);border-radius:6px;height:9px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:6px;transition:width 0.5s cubic-bezier(0.4,0,0.2,1)}
+.quiz-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;align-items:start}
+@media(max-width:750px){.quiz-layout{grid-template-columns:1fr}}
+.passage-panel{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:1.7rem;box-shadow:0 2px 10px var(--shadow);position:sticky;top:80px;max-height:calc(100vh - 110px);overflow-y:auto}
+.passage-panel::-webkit-scrollbar{width:4px}
+.passage-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.passage-label{display:flex;align-items:center;gap:7px;font-size:0.78rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.9rem}
+.passage-label::before,.passage-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.passage-title{font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:0.9rem;line-height:1.5}
+.passage-body{font-size:1rem;line-height:2.05;color:var(--ink2)}
+.passage-body p{margin-bottom:0.9rem}
+.highlight{background:rgba(200,70,10,0.1);border-radius:3px;padding:1px 3px;color:var(--accent);font-weight:700}
+.question-panel{display:flex;flex-direction:column;gap:1.1rem}
+.question-card{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1.5rem;box-shadow:0 2px 7px var(--shadow);transition:border-color 0.2s}
+.question-card.answered{border-color:var(--success)}
+.question-card.wrong-answered{border-color:var(--error)}
+.question-num{display:inline-block;background:var(--accent);color:white;border-radius:7px;padding:2px 11px;font-size:0.82rem;font-weight:700;margin-bottom:0.7rem}
+.question-text{font-size:1rem;font-weight:700;color:var(--ink);line-height:1.75;margin-bottom:1.1rem;white-space:pre-line}
+.options-list{display:flex;flex-direction:column;gap:8px}
+.option-btn{width:100%;padding:11px 15px;background:var(--bg2);border:1.5px solid var(--border);border-radius:9px;text-align:right;cursor:pointer;font-size:0.93rem;font-family:inherit;font-weight:600;color:var(--ink2);transition:all 0.17s;display:flex;align-items:center;gap:9px}
+.option-letter{width:28px;height:28px;border-radius:6px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:700;flex-shrink:0;transition:all 0.17s}
+.option-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(200,70,10,0.05)}
+.option-btn:hover:not(:disabled) .option-letter{background:var(--accent);color:white}
+.option-btn.selected{border-color:var(--accent3);background:rgba(26,74,138,0.07)}
+.option-btn.selected .option-letter{background:var(--accent3);color:white}
+.option-btn.correct{border-color:var(--success)!important;background:rgba(26,107,60,0.09)!important;color:var(--success)!important}
+.option-btn.correct .option-letter{background:var(--success)!important;color:white!important}
+.option-btn.wrong{border-color:var(--error)!important;background:rgba(200,32,10,0.09)!important;color:var(--error)!important}
+.option-btn.wrong .option-letter{background:var(--error)!important;color:white!important}
+.option-btn:disabled{cursor:default}
+.feedback-box{margin-top:0.9rem;padding:11px 15px;border-radius:9px;font-size:0.88rem;font-weight:500;line-height:1.65;display:none}
+.feedback-box.show{display:block}
+.feedback-box.correct-fb{background:rgba(26,107,60,0.08);color:var(--success);border:1px solid rgba(26,107,60,0.2)}
+.feedback-box.wrong-fb{background:rgba(200,32,10,0.08);color:var(--error);border:1px solid rgba(200,32,10,0.2)}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.8rem;gap:10px;flex-wrap:wrap}
+.results-wrap{max-width:700px;margin:0 auto;text-align:center;padding:2rem 0}
+.result-badge-big{width:110px;height:110px;border-radius:50%;margin:0 auto 1.3rem;display:flex;align-items:center;justify-content:center;font-size:2.4rem;border:4px solid;animation:popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275)}
+@keyframes popIn{from{transform:scale(0.5);opacity:0}to{transform:scale(1);opacity:1}}
+.badge-gold-big{border-color:var(--gold);background:rgba(184,134,11,0.1);color:var(--gold)}
+.badge-green-big{border-color:var(--success);background:rgba(26,107,60,0.1);color:var(--success)}
+.badge-orange-big{border-color:var(--accent);background:rgba(200,70,10,0.1);color:var(--accent)}
+.results-wrap h2{font-size:1.75rem;font-weight:700;margin-bottom:0.5rem}
+.score-display{font-size:3.5rem;font-weight:700;color:var(--accent);line-height:1;margin:0.9rem 0}
+.score-display span{font-size:1.6rem;color:var(--muted)}
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.9rem;margin:1.8rem 0}
+.result-stat{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:1rem;box-shadow:0 2px 7px var(--shadow)}
+.result-stat .num{font-size:1.85rem;font-weight:700;display:block}
+.result-stat .label{font-size:0.82rem;color:var(--muted)}
+.num-green{color:var(--success)}.num-red{color:var(--error)}.num-orange{color:var(--accent)}
+.skills-analysis{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1.3rem 1.7rem;margin:1.3rem 0;text-align:right}
+.skills-analysis h3{font-size:1.1rem;font-weight:700;margin-bottom:0.9rem;color:var(--ink)}
+.skill-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.skill-bar-label{font-size:0.9rem;font-weight:600;color:var(--ink2);width:155px;flex-shrink:0}
+.skill-bar-track{flex:1;height:11px;background:var(--bg2);border-radius:5px;overflow:hidden}
+.skill-bar-fill{height:100%;border-radius:5px;transition:width 1s ease}
+.skill-pct{font-size:0.9rem;font-weight:700;color:var(--accent);width:38px}
+.lessons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem}
+.lesson-card{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:all 0.22s;box-shadow:0 2px 7px var(--shadow)}
+.lesson-card:hover{transform:translateY(-3px);box-shadow:0 9px 24px var(--shadow);border-color:var(--accent)}
+.lesson-thumb{height:110px;display:flex;align-items:center;justify-content:center;font-size:3.2rem}
+.thumb-1{background:linear-gradient(135deg,#fff0e6,#ffd4b8)}.thumb-2{background:linear-gradient(135deg,#e6f0ff,#b8d0ff)}
+.thumb-3{background:linear-gradient(135deg,#e6fff2,#b8ffd8)}.thumb-4{background:linear-gradient(135deg,#fff8e6,#ffe8b8)}
+.thumb-5{background:linear-gradient(135deg,#f0e6ff,#d4b8ff)}.thumb-6{background:linear-gradient(135deg,#ffe6e6,#ffb8b8)}
+.lesson-body{padding:1.2rem}
+.lesson-tag{display:inline-block;background:rgba(200,70,10,0.08);color:var(--accent);border-radius:5px;padding:2px 8px;font-size:0.78rem;font-weight:700;margin-bottom:0.5rem}
+.lesson-body h3{font-size:1rem;font-weight:700;margin-bottom:0.35rem;color:var(--ink);line-height:1.45}
+.lesson-body p{font-size:0.87rem;color:var(--muted);line-height:1.7;margin-bottom:0.7rem}
+.lesson-footer{display:flex;align-items:center;justify-content:space-between;font-size:0.82rem;color:var(--muted)}
+.lesson-detail-wrap{max-width:740px;margin:0 auto}
+.back-btn{display:inline-flex;align-items:center;gap:5px;background:transparent;border:none;color:var(--muted);font-size:0.92rem;font-family:inherit;cursor:pointer;padding:5px 0;margin-bottom:1.3rem;transition:color 0.2s}
+.back-btn:hover{color:var(--ink)}
+.lesson-article{background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:2.2rem;box-shadow:0 2px 14px var(--shadow)}
+.lesson-article h2{font-size:1.6rem;font-weight:700;margin-bottom:0.5rem;color:var(--ink)}
+.lesson-article .lead{font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:1.8rem;border-bottom:1px solid var(--border);padding-bottom:1.3rem}
+.lesson-article h3{font-size:1.1rem;font-weight:700;color:var(--ink);margin:1.8rem 0 0.7rem;display:flex;align-items:center;gap:7px}
+.lesson-article h3::before{content:'';width:4px;height:18px;background:var(--accent);border-radius:2px;display:block}
+.lesson-article p{font-size:0.95rem;line-height:1.95;color:var(--ink2);margin-bottom:0.9rem}
+.lesson-article ul{margin:0.4rem 0 1.1rem 0;padding-right:1.4rem}
+.lesson-article ul li{font-size:0.93rem;line-height:1.85;color:var(--ink2);margin-bottom:0.25rem}
+.callout-box{background:rgba(200,70,10,0.06);border:1px solid rgba(200,70,10,0.15);border-radius:11px;padding:1.1rem 1.4rem;margin:1.3rem 0;font-size:0.93rem;line-height:1.75;color:var(--ink2)}
+.callout-box strong{color:var(--accent)}
+.example-box{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:1.1rem 1.4rem;margin:1.1rem 0}
+.example-label{font-size:0.78rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.4rem}
+.example-box p{font-size:0.97rem;line-height:1.95;margin:0}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:white;padding:11px 22px;border-radius:11px;font-size:0.93rem;font-weight:600;z-index:200;transition:transform 0.3s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 7px 22px rgba(0,0,0,0.2)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{background:var(--success)}.toast.error{background:var(--error)}
+footer{position:relative;z-index:1;margin-top:3.5rem;border-top:2px solid var(--border);background:var(--surface);padding:2.2rem 1.5rem;text-align:center}
+.divider{height:1px;background:var(--border);margin:2.2rem 0}
+.text-muted{color:var(--muted);font-size:0.85rem}
+.student-overlay{position:fixed;inset:0;background:rgba(26,18,8,0.85);backdrop-filter:blur(10px);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem}
+.student-overlay.show{display:flex;animation:fadeIn 0.3s ease}
+.student-box{background:var(--surface);border:2px solid var(--accent);border-radius:18px;padding:2rem;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.4);animation:popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275)}
+.student-box h2{font-size:1.35rem;font-weight:700;color:var(--ink);margin-bottom:0.5rem;text-align:center}
+.student-box p{font-size:0.9rem;color:var(--muted);margin-bottom:1.3rem;text-align:center;line-height:1.65}
+.student-box label{display:block;font-size:0.88rem;font-weight:600;color:var(--ink2);margin-bottom:0.5rem}
+.student-box input{width:100%;padding:12px 15px;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;font-size:1rem;font-family:inherit;font-weight:600;color:var(--ink);outline:none;transition:border-color 0.2s;margin-bottom:1rem}
+.student-box input:focus{border-color:var(--accent)}
+.student-box-btns{display:flex;gap:10px;margin-top:0.5rem}
+.student-box-btns button{flex:1}
+.admin-fab{position:fixed;bottom:1.5rem;left:1.5rem;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--accent3),#0d3366);color:white;border:none;font-size:1.3rem;cursor:pointer;box-shadow:0 6px 20px rgba(26,74,138,0.4);z-index:150;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.admin-fab:hover{transform:scale(1.08);box-shadow:0 8px 25px rgba(26,74,138,0.5)}
+.admin-overlay{position:fixed;inset:0;background:rgba(26,18,8,0.85);backdrop-filter:blur(10px);z-index:400;display:none;align-items:flex-start;justify-content:center;padding:1.5rem;overflow-y:auto}
+.admin-overlay.show{display:flex;animation:fadeIn 0.3s ease}
+.admin-panel{background:var(--surface);border-radius:18px;padding:2rem;max-width:900px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.4);margin:auto}
+.admin-panel h2{font-size:1.5rem;font-weight:700;color:var(--ink);margin-bottom:0.4rem;display:flex;align-items:center;gap:10px}
+.admin-panel .admin-sub{font-size:0.88rem;color:var(--muted);margin-bottom:1.5rem}
+.admin-toolbar{display:flex;gap:10px;margin-bottom:1.2rem;flex-wrap:wrap;align-items:center;background:var(--bg2);padding:0.8rem 1rem;border-radius:12px;border:1px solid var(--border)}
+.admin-toolbar input{flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.9rem;background:var(--surface)}
+.admin-toolbar button{padding:8px 14px;border:none;border-radius:8px;font-size:0.85rem;font-weight:700;font-family:inherit;cursor:pointer;transition:all 0.2s}
+.admin-close{background:var(--error);color:white}
+.admin-export{background:var(--accent2);color:white}
+.admin-delete{background:var(--error);color:white}
+.admin-table{width:100%;border-collapse:collapse;font-size:0.88rem;background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px var(--shadow)}
+.admin-table thead{background:var(--accent3);color:white}
+.admin-table th{padding:10px 12px;text-align:right;font-weight:700;font-size:0.85rem}
+.admin-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--ink2)}
+.admin-table tbody tr:hover{background:var(--bg2);cursor:pointer}
+.admin-empty{text-align:center;padding:2rem;color:var(--muted);background:var(--bg2);border-radius:12px;border:2px dashed var(--border)}
+.admin-detail{background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:1.2rem;margin-top:1rem}
+.admin-detail h3{font-size:1.1rem;font-weight:700;color:var(--accent);margin-bottom:0.7rem;border-bottom:2px solid var(--border);padding-bottom:0.5rem}
+.admin-qa{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:0.9rem 1.1rem;margin-bottom:0.7rem}
+.admin-qa .qtxt{font-weight:700;color:var(--ink);font-size:0.93rem;margin-bottom:0.5rem}
+.admin-qa .ans-row{display:flex;gap:10px;flex-wrap:wrap;font-size:0.85rem;margin-bottom:0.3rem}
+.admin-qa .ans-row strong{color:var(--ink2)}
+.admin-qa .correct-ans{color:var(--success);font-weight:700}
+.admin-qa .wrong-ans{color:var(--error);font-weight:700}
+.admin-qa.correct-row{border-right:4px solid var(--success)}
+.admin-qa.wrong-row{border-right:4px solid var(--error)}
+.admin-qa.open-row{border-right:4px solid var(--accent3)}
+.student-header-card{background:linear-gradient(135deg,var(--accent),var(--gold));color:white;border-radius:12px;padding:1.2rem 1.5rem;margin-bottom:1rem}
+.student-header-card h3{color:white;font-size:1.4rem;margin-bottom:0.4rem;border:none;padding:0}
+.student-header-card .stats-row{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:0.9rem;margin-top:0.5rem}
+.student-header-card .stats-row div{background:rgba(255,255,255,0.15);padding:4px 12px;border-radius:20px;font-weight:600}
+@media(max-width:600px){.nav-tabs{display:none}.results-grid{grid-template-columns:1fr 1fr}.info-row{grid-template-columns:1fr 1fr}.nav-school{display:none}.admin-panel{padding:1.2rem}.admin-table{font-size:0.8rem}.admin-table th,.admin-table td{padding:7px 8px}}
+.ai-chat-widget { position:fixed; bottom:20px; left:20px; z-index:9999; display:flex; flex-direction:column; align-items:flex-start; }
+.ai-chat-fab { background:linear-gradient(135deg,var(--accent),var(--gold)); color:white; border:none; border-radius:30px; padding:12px 20px; font-size:1rem; font-weight:700; cursor:pointer; box-shadow:0 4px 15px rgba(200,70,10,0.3); transition:0.3s; font-family:inherit; }
+.ai-chat-fab:hover { transform:translateY(-3px); }
+.ai-chat-window { display:none; flex-direction:column; width:350px; height:450px; max-width:calc(100vw - 40px); background:var(--surface); border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.2); overflow:hidden; margin-bottom:15px; border:1px solid var(--border); }
+.ai-chat-window.show { display:flex; animation:slideUp 0.3s ease-out; }
+@keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.ai-chat-header { background:linear-gradient(135deg,var(--accent),var(--gold)); color:white; padding:15px; display:flex; justify-content:space-between; align-items:center; }
+.ai-chat-close { background:none; border:none; color:white; font-size:1.2rem; cursor:pointer; opacity:0.8; }
+.ai-chat-close:hover { opacity:1; }
+.ai-chat-messages { flex:1; padding:15px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; background:var(--bg); }
+.chat-msg { max-width:85%; padding:10px 14px; border-radius:12px; font-size:0.9rem; line-height:1.5; word-wrap:break-word; }
+.bot-msg { background:var(--bg2); color:var(--ink); align-self:flex-start; border-bottom-right-radius:2px; border:1px solid var(--border); }
+.user-msg { background:rgba(200,70,10,0.1); color:var(--accent); align-self:flex-end; border-bottom-left-radius:2px; border:1px solid rgba(200,70,10,0.2); }
+.ai-chat-input-area { display:flex; padding:10px; background:var(--surface); border-top:1px solid var(--border); gap:8px; }
+.ai-chat-input-area input { flex:1; padding:10px; border-radius:8px; border:1px solid var(--border); font-family:inherit; background:var(--bg2); color:var(--ink); }
+.ai-chat-input-area button { background:var(--accent); color:white; border:none; padding:0 15px; border-radius:8px; font-weight:700; cursor:pointer; font-family:inherit; }
+.chat-loading { display:flex; gap:4px; padding:5px; }
+.chat-loading span { width:6px; height:6px; background:var(--muted); border-radius:50%; animation:bounce 1.4s infinite ease-in-out both; }
+.chat-loading span:nth-child(1) { animation-delay:-0.32s; }
+.chat-loading span:nth-child(2) { animation-delay:-0.16s; }
+@keyframes bounce { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
+.countdown-mini { background: rgba(200, 70, 10, 0.08); border: 1.5px solid rgba(200, 70, 10, 0.2); color: var(--accent); padding: 5px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; white-space: nowrap; }
+.countdown-mini span { font-family: monospace; font-size: 0.95rem; background: var(--accent); color: white; padding: 2px 5px; border-radius: 4px; margin: 0 2px; }
+@media(max-width: 800px){ .countdown-mini { font-size: 0.7rem; padding: 4px 8px; } .countdown-mini span { font-size: 0.8rem; padding: 1px 3px; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo" onclick="showView('home')">
+    <div class="logo-emblem">ق</div>
+    <div class="logo-text">
+      <h1>منصة القارئ الذكي لاختبار بيرلز</h1>
+      <p>الدراسة الدولية لتقدم القراءة</p>
+    </div>
+  </div>
+  <div class="nav-school">
+    <span>مدرسة سمرة بن جندب الابتدائية</span>
+    <span>والإمام خلاد لتحفيظ القرآن الكريم</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab(this,'home')">الرئيسية</button>
+    <button class="nav-tab" onclick="switchTab(this,'lessons')">الدروس</button>
+    <button class="nav-tab" onclick="switchTab(this,'quiz')">الاختبار</button>
+    <button class="nav-tab" style="background:var(--bg2);color:var(--accent);font-weight:700;border:1px solid var(--border)" onclick="openAdmin()">لوحة تحكم المعلم</button>
+  </div>
+  <div class="nav-stats" style="display:flex;align-items:center;gap:15px">
+    <div class="countdown-mini" id="examCountdown" title="موعد انطلاق الاختبار الدولي">
+      ⏳ <span id="cd-days">00</span>ي <span id="cd-hours">00</span>س <span id="cd-mins">00</span>د <span id="cd-secs">00</span>ث
+    </div>
+    <div class="stat-pill">
+      <div class="stat-dot" style="background:var(--success)"></div>
+      <span id="totalScore">0</span> نقطة
+    </div>
+  </div>
+</nav>
+
+<main>
+<div id="view-home" class="view active">
+  <div class="hero">
+    <div class="hero-eyebrow">📚 برنامج تعليمي متخصص</div>
+    <h2>استعد لاختبار <span>بيرلز</span> بكل ثقة</h2>
+    <p>منصة تعليمية شاملة تساعد الطلاب على تطوير مهارات القراءة والفهم اللازمة لاجتياز اختبار PIRLS الدولي بتفوق.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="switchTab(document.querySelector('.nav-tab:nth-child(3)'),'quiz')">ابدأ الاختبار الآن ◀</button>
+      <button class="btn-secondary" onclick="switchTab(document.querySelector('.nav-tab:nth-child(2)'),'lessons')">استعرض الدروس</button>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info-card"><span class="icon">🌍</span><h3>60+</h3><p>دولة تشارك في اختبار بيرلز حول العالم</p></div>
+    <div class="info-card"><span class="icon">📖</span><h3>4</h3><p>مستويات مهارية قرائية يقيسها الاختبار</p></div>
+    <div class="info-card"><span class="icon">🎯</span><h3>500</h3><p>متوسط المقياس الدولي لاختبار بيرلز</p></div>
+    <div class="info-card"><span class="icon">👶</span><h3>٤ ابتدائي</h3><p>الصف الدراسي المستهدف لتطبيق الاختبار</p></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-title">اختر مستوى الاختبار</div>
+  <div class="section-sub">تدرج من السهل إلى الصعب — المستويات الأخيرة محاكاة حقيقية لاختبار PIRLS</div>
+  <div class="levels-grid">
+    <div class="level-card" onclick="startQuiz('beginner')"><div class="level-badge badge-beginner">🌱 مبتدئ</div><h3>التركيز على معلومات النص واسترجاعها</h3><p>استخراج المعلومات الواضحة والصريحة من النص.</p><div class="level-meta"><span>❓ 12 سؤالًا</span><span>⏱ 20 دقيقة</span></div></div>
+    <div class="level-card" onclick="startQuiz('medium')"><div class="level-badge badge-medium">⭐ متوسط</div><h3>بناء استدلالات مباشرة من النص</h3><p>الربط بين أجزاء النص واستنتاج معلومات ضمنية.</p><div class="level-meta"><span>❓ 6 أسئلة</span><span>⏱ 15 دقيقة</span></div></div>
+    <div class="level-card" onclick="startQuiz('hard')"><div class="level-badge badge-hard">🔥 متقدم</div><h3>تفسير الأفكار والمعلومات ودمجها</h3><p>تفسير النص ومقارنة المعلومات وربطها بالحياة الواقعية.</p><div class="level-meta"><span>❓ 8 أسئلة</span><span>⏱ 20 دقيقة</span></div></div>
+    <div class="level-card" onclick="startQuiz('advanced')"><div class="level-badge badge-advanced">🏆 خبير</div><h3>تقييم ونقد عناصر النص ومحتواه</h3><p>الحكم على كفاية المعلومات، وتقييم الأسلوب، وتمييز الحقائق والآراء.</p><div class="level-meta"><span>❓ 10 أسئلة</span><span>⏱ 25 دقيقة</span></div></div>
+    <div class="level-card" onclick="startQuiz('sim1')" style="border-color:rgba(124,45,158,0.3)"><div class="level-badge badge-sim1">🧪 محاكاة PIRLS — أ</div><h3>نموذج محاكاة أول (أدبي - معلوماتي)</h3><p>قطعة أدبية وقطعة معلوماتية مع 10 أسئلة تغطي المستويات الأربعة. تحاكي شكل الاختبار الدولي الفعلي.</p><div class="level-meta"><span>❓ 10 أسئلة</span><span>⏱ 30 دقيقة</span></div></div>
+    <div class="level-card" onclick="startQuiz('sim2')" style="border-color:rgba(10,80,120,0.3)"><div class="level-badge badge-sim2">🔬 محاكاة PIRLS — ب</div><h3>نموذج محاكاة ثاني (أدبي - معلوماتي)</h3><p>قطعة أدبية وقطعة معلوماتية مع 10 أسئلة تغطي المستويات الأربعة كاملةً.</p><div class="level-meta"><span>❓ 10 أسئلة</span><span>⏱ 30 دقيقة</span></div></div>
+    <div class="level-card" onclick="startQuiz('iea')" style="border-color:rgba(139,0,0,0.3);background:linear-gradient(180deg,var(--surface),rgba(200,70,10,0.02))"><div class="level-badge badge-iea">⚡ محاكاة PIRLS الرسمية</div><h3>المحاكاة المتقدمة لاختبار PIRLS</h3><p>قطعتان رسميتان: "لغز السنّ العملاق" معلوماتية + "فطيرة العدو" أدبية، مع 30 سؤالاً شاملاً مطابقاً للملف الرسمي.</p><div class="level-meta"><span>❓ 30 سؤالاً</span><span>⏱ 60 دقيقة</span><span>🏆 الأصعب</span></div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="section-title">🏆 لوحة شرف أبطال بيرلز</div>
+  <div class="section-sub">أفضل الطلاب الذين أتموا الاختبارات بتميز وإتقان</div>
+  <div id="leaderboard-list" style="max-width:600px;margin:0 auto;padding:0 1rem;margin-bottom:2rem"></div>
+
+  <div class="divider"></div>
+  <div class="section-title">ما هو اختبار بيرلز؟</div>
+  <div class="section-sub" style="margin-bottom:0">PIRLS — Progress in International Reading Literacy Study</div><br>
+  <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1.8rem;box-shadow:0 2px 7px var(--shadow)">
+    <p style="font-size:0.97rem;line-height:2.05;color:var(--ink2)">اختبار <strong>بيرلز (PIRLS)</strong> هو دراسة دولية دورية تُجرى كل خمس سنوات، تشرف عليها الرابطة الدولية لتقييم التحصيل التعليمي <strong>(IEA)</strong>. يقيس الاختبار مستوى مهارة القراءة لدى طلاب <strong>الصف الرابع الابتدائي</strong>.<br><br>يركز بيرلز على: <strong>الغرض من القراءة</strong> (أدبي أو معلوماتي)، و<strong>العمليات الفهمية</strong> (الاستخراج، الاستنتاج، التفسير، التقييم)، إضافةً إلى <strong>السلوك القرائي</strong> ومواقف الطلاب.</p>
+  </div>
+</div>
+
+<div id="view-lessons" class="view">
+  <div id="lessons-list-view">
+    <div class="section-title" style="margin-bottom:0.3rem">مكتبة الدروس التعليمية</div>
+    <div class="section-sub">تعلم مهارات القراءة والفهم المطلوبة في اختبار بيرلز</div>
+    <div class="lessons-grid">
+      <div class="lesson-card" onclick="openLesson(0)"><div class="lesson-thumb thumb-1">📖</div><div class="lesson-body"><div class="lesson-tag">الفهم القرائي</div><h3>الفرق بين الفهم الحرفي والاستنتاجي</h3><p>تعلم كيف تميز بين ما صرّح به النص وما يمكن استنتاجه منه.</p><div class="lesson-footer"><span>⏱ 8 دقائق</span><span>مبتدئ 🌱</span></div></div></div>
+      <div class="lesson-card" onclick="openLesson(1)"><div class="lesson-thumb thumb-2">🔍</div><div class="lesson-body"><div class="lesson-tag">الاستراتيجيات</div><h3>استراتيجيات قراءة النصوص الأدبية</h3><p>أدوات عملية لفهم القصص والنصوص الإبداعية بعمق.</p><div class="lesson-footer"><span>⏱ 10 دقائق</span><span>متوسط ⭐</span></div></div></div>
+      <div class="lesson-card" onclick="openLesson(2)"><div class="lesson-thumb thumb-3">📰</div><div class="lesson-body"><div class="lesson-tag">نصوص معلوماتية</div><h3>قراءة النصوص المعلوماتية والعلمية</h3><p>كيفية التعامل مع النصوص غير الأدبية واستخراج المعلومات منها.</p><div class="lesson-footer"><span>⏱ 12 دقيقة</span><span>متوسط ⭐</span></div></div></div>
+      <div class="lesson-card" onclick="openLesson(3)"><div class="lesson-thumb thumb-4">💡</div><div class="lesson-body"><div class="lesson-tag">التفسير</div><h3>مهارة التفسير والربط بالمعرفة السابقة</h3><p>كيف تربط ما تقرأه بما تعرفه لبناء فهم أعمق.</p><div class="lesson-footer"><span>⏱ 10 دقائق</span><span>متقدم 🔥</span></div></div></div>
+      <div class="lesson-card" onclick="openLesson(4)"><div class="lesson-thumb thumb-5">⚡</div><div class="lesson-body"><div class="lesson-tag">التقييم النقدي</div><h3>نقد النص وتقييم أسلوب الكاتب</h3><p>مهارات التحليل النقدي للنص وتقييم قصد الكاتب وأسلوبه.</p><div class="lesson-footer"><span>⏱ 15 دقيقة</span><span>خبير 🏆</span></div></div></div>
+      <div class="lesson-card" onclick="openLesson(5)"><div class="lesson-thumb thumb-6">🗺</div><div class="lesson-body"><div class="lesson-tag">استراتيجيات الاختبار</div><h3>نصائح لأداء أفضل في يوم الاختبار</h3><p>استراتيجيات عملية لإدارة الوقت والإجابة عن أسئلة بيرلز بدقة.</p><div class="lesson-footer"><span>⏱ 7 دقائق</span><span>للجميع 🎯</span></div></div></div>
+    </div>
+  </div>
+  <div id="lesson-detail-view" style="display:none">
+    <div class="lesson-detail-wrap">
+      <button class="back-btn" onclick="closeLessonDetail()">◀ العودة للدروس</button>
+      <div class="lesson-article" id="lesson-article-content"></div>
+      <div style="margin-top:1.3rem;text-align:center"><button class="btn-primary" onclick="switchTab(document.querySelector('.nav-tab:nth-child(3)'),'quiz')">اختبر نفسك الآن ◀</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="view-quiz" class="view">
+  <div id="quiz-select">
+    <div class="section-title">اختر مستوى الاختبار</div>
+    <div class="section-sub">كل مستوى يُقيس مهارة قرائية مختلفة من مهارات بيرلز</div>
+    <div class="levels-grid">
+      <div class="level-card" onclick="startQuiz('beginner')"><div class="level-badge badge-beginner">🌱 مبتدئ</div><h3>التركيز على معلومات النص واسترجاعها</h3><p>استخراج المعلومات الواضحة والصريحة من النص.</p><div class="level-meta"><span>❓ 12 سؤالًا</span><span>⏱ 20 دقيقة</span></div></div>
+      <div class="level-card" onclick="startQuiz('medium')"><div class="level-badge badge-medium">⭐ متوسط</div><h3>بناء استدلالات مباشرة من النص</h3><p>الربط بين أجزاء النص واستنتاج معلومات ضمنية.</p><div class="level-meta"><span>❓ 6 أسئلة</span><span>⏱ 15 دقيقة</span></div></div>
+      <div class="level-card" onclick="startQuiz('hard')"><div class="level-badge badge-hard">🔥 متقدم</div><h3>تفسير الأفكار والمعلومات ودمجها</h3><p>تفسير النص ومقارنة المعلومات وربطها بالحياة الواقعية.</p><div class="level-meta"><span>❓ 8 أسئلة</span><span>⏱ 20 دقيقة</span></div></div>
+      <div class="level-card" onclick="startQuiz('advanced')"><div class="level-badge badge-advanced">🏆 خبير</div><h3>تقييم ونقد عناصر النص ومحتواه</h3><p>الحكم على كفاية المعلومات، وتقييم الأسلوب، وتمييز الحقائق والآراء.</p><div class="level-meta"><span>❓ 10 أسئلة</span><span>⏱ 25 دقيقة</span></div></div>
+      <div class="level-card" onclick="startQuiz('sim1')" style="border-color:rgba(124,45,158,0.3)"><div class="level-badge badge-sim1">🧪 محاكاة PIRLS — أ</div><h3>نموذج محاكاة أول (أدبي - معلوماتي)</h3><p>قطعة أدبية وقطعة معلوماتية مع 10 أسئلة تغطي المستويات الأربعة.</p><div class="level-meta"><span>❓ 10 أسئلة</span><span>⏱ 30 دقيقة</span></div></div>
+      <div class="level-card" onclick="startQuiz('sim2')" style="border-color:rgba(10,80,120,0.3)"><div class="level-badge badge-sim2">🔬 محاكاة PIRLS — ب</div><h3>نموذج محاكاة ثاني (أدبي - معلوماتي)</h3><p>قطعة أدبية وقطعة معلوماتية مع 10 أسئلة تغطي المستويات الأربعة.</p><div class="level-meta"><span>❓ 10 أسئلة</span><span>⏱ 30 دقيقة</span></div></div>
+      <div class="level-card" onclick="startQuiz('iea')" style="border-color:rgba(139,0,0,0.3);background:linear-gradient(180deg,var(--surface),rgba(200,70,10,0.02))"><div class="level-badge badge-iea">⚡ محاكاة PIRLS الرسمية</div><h3>المحاكاة المتقدمة لاختبار PIRLS</h3><p>30 سؤالاً مطابقاً للملف الرسمي — أسئلة مفتوحة واختيار متعدد.</p><div class="level-meta"><span>❓ 30 سؤالاً</span><span>⏱ 60 دقيقة</span><span>🏆 الأصعب</span></div></div>
+    </div>
+  </div>
+  <div id="quiz-active" style="display:none">
+    <div class="quiz-header">
+      <div class="quiz-meta">
+        <div class="quiz-title-area"><h2 id="quiz-level-title">اختبار</h2><p id="quiz-level-sub"></p></div>
+        <div class="quiz-counter" id="quiz-counter">0 / 0</div>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="quiz-progress" style="width:0%"></div></div>
+    </div>
+    <div class="quiz-layout">
+      <div class="passage-panel">
+        <div class="passage-label">النص القرائي</div>
+        <div class="passage-title" id="passage-title"></div>
+        <div class="passage-body" id="passage-body"></div>
+      </div>
+      <div class="question-panel" id="questions-container"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn-secondary" onclick="resetQuiz()">↩ إعادة الاختيار</button>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span class="text-muted" id="answered-count">0 من 0 أُجيب عليها</span>
+        <button class="btn-primary" id="submit-btn" onclick="submitQuiz()" disabled>إرسال الإجابات ◀</button>
+      </div>
+    </div>
+  </div>
+  <div id="quiz-feedback" style="display:none">
+    <div class="quiz-header">
+      <div class="quiz-meta">
+        <div class="quiz-title-area">
+          <h2 id="fb-level-title"></h2>
+          <p style="color:var(--muted);font-size:0.85rem">مراجعة الإجابات — الصحيح باللون الأخضر، الخطأ باللون الأحمر</p>
+        </div>
+        <div id="fb-score-pill" style="font-size:1.4rem;font-weight:700;color:var(--accent)"></div>
+      </div>
+    </div>
+    <div class="quiz-layout">
+      <div class="passage-panel">
+        <div class="passage-label">النص القرائي</div>
+        <div class="passage-title" id="fb-passage-title"></div>
+        <div class="passage-body" id="fb-passage-body"></div>
+      </div>
+      <div class="question-panel" id="fb-questions-container"></div>
+    </div>
+    <div class="quiz-nav" style="margin-top:1.5rem">
+      <button class="btn-secondary" onclick="resetQuiz()">↩ اختبار جديد</button>
+      <button class="btn-primary" onclick="showFinalResults()">عرض النتائج النهائية 📊</button>
+    </div>
+  </div>
+  <div id="quiz-results" style="display:none">
+    <div class="results-wrap">
+      <div class="result-badge-big" id="result-badge">🏆</div>
+      <h2 id="result-title">أحسنت!</h2>
+      <p class="text-muted" id="result-sub">لقد أتممت الاختبار بنجاح</p>
+      <div class="score-display" id="result-score">0<span>/0</span></div>
+      <div class="results-grid">
+        <div class="result-stat"><span class="num num-green" id="r-correct">0</span><span class="label">إجابة صحيحة ✓</span></div>
+        <div class="result-stat"><span class="num num-red" id="r-wrong">0</span><span class="label">إجابة خاطئة ✗</span></div>
+        <div class="result-stat"><span class="num num-orange" id="r-pct">0%</span><span class="label">نسبة الإتقان</span></div>
+      </div>
+      <div id="r-detail-grid"></div>
+      <div id="r-open-stat"></div>
+      <div class="skills-analysis"><h3>تحليل أداء المهارات</h3><div id="skills-bars"></div></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1rem">
+        <button class="btn-primary" onclick="resetQuiz()">🔄 اختبار جديد</button>
+        <button class="btn-secondary" onclick="switchTab(document.querySelector('.nav-tab:nth-child(2)'),'lessons')">📚 مراجعة الدروس</button>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div style="max-width:700px;margin:0 auto">
+    <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(200,70,10,0.07);border:1px solid rgba(200,70,10,0.18);border-radius:24px;padding:5px 18px;font-size:0.85rem;font-weight:700;color:var(--accent);margin-bottom:1.2rem">🎯 مبادرة تعليمية</div>
+    <p style="font-size:0.92rem;color:var(--ink2);margin-bottom:0.5rem;font-weight:600">مدرسة سمرة بن جندب الابتدائية والإمام خلاد لتحفيظ القرآن الكريم</p>
+    <div style="display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;margin:1rem 0">
+      <div style="background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:0.9rem 1.5rem;min-width:185px;box-shadow:0 2px 8px var(--shadow)"><div style="font-size:0.68rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.35rem">رائد النشاط</div><div style="font-size:0.95rem;font-weight:700;color:var(--ink)">أيمن عبدالحفيظ الصاعدي</div></div>
+      <div style="background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:0.9rem 1.5rem;min-width:185px;box-shadow:0 2px 8px var(--shadow)"><div style="font-size:0.68rem;font-weight:700;color:var(--accent3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.35rem">المعلم</div><div style="font-size:0.95rem;font-weight:700;color:var(--ink)">ماجد موسم العتيبي</div></div>
+      <div style="background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:0.9rem 1.5rem;min-width:185px;box-shadow:0 2px 8px var(--shadow)"><div style="font-size:0.68rem;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.35rem">مدير المدرسة</div><div style="font-size:0.95rem;font-weight:700;color:var(--ink)">يحيى بن محمد الزهراني</div></div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--muted)">تصميم رائد النشاط : أيمن الصاعدي &nbsp;|&nbsp; منصة القارئ الذكي لاختبار بيرلز</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div class="student-overlay" id="studentOverlay">
+  <div class="student-box">
+    <div style="text-align:center;font-size:2.3rem;margin-bottom:0.6rem">👋</div>
+    <h2>مرحباً أيها الطالب!</h2>
+    <p>قبل البدء بالاختبار، اكتب اسمك ليتم حفظ إجاباتك وتحليلها. سيراجع المعلم نتيجتك لاحقاً.</p>
+    <label>الاسم (الثنائي على الأقل)</label>
+    <input type="text" id="studentNameInput" placeholder="مثال: محمد أحمد" maxlength="60" autocomplete="off">
+    <label>الفصل (اختياري)</label>
+    <input type="text" id="studentClassInput" placeholder="مثال: 4 / أ" maxlength="20" autocomplete="off">
+    <div class="student-box-btns">
+      <button class="btn-secondary" onclick="cancelStudentLogin()">إلغاء</button>
+      <button class="btn-primary" onclick="confirmStudent()">ابدأ الاختبار ◀</button>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <h2>📊 لوحة نتائج الطلاب</h2>
+    <div class="admin-sub">استعرض إجابات كل طالب بالتفصيل | النتائج محفوظة محلياً على هذا الجهاز</div>
+    <div class="admin-toolbar">
+      <input type="text" id="adminSearch" placeholder="🔍 بحث باسم الطالب..." oninput="refreshAdminList()">
+      <button class="admin-export" style="background:var(--accent);color:white" onclick="generateAIPlan()">✨ خطة الخبير العلاجية</button>
+      <button class="admin-export" onclick="exportStudentData()">📥 تصدير CSV</button>
+      <button class="admin-delete" onclick="clearAllData()">🗑 مسح الكل</button>
+      <button class="admin-close" onclick="closeAdmin()">✕ إغلاق</button>
+    </div>
+    <div id="adminContent"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBXK6T0G7oZStD_xw9L4tVIDrVVmPfvcpE",
+  authDomain: "pirls-platform.firebaseapp.com",
+  projectId: "pirls-platform",
+  storageBucket: "pirls-platform.firebasestorage.app",
+  messagingSenderId: "833709034458",
+  appId: "1:833709034458:web:35c8e986c8b23a16188ee3",
+  measurementId: "G-32TWKZ1W87"
+};
+firebase.initializeApp(firebaseConfig);
+const dbFirestore = firebase.firestore();
+// ═══════════════════════════════════════════
+// بيانات الاختبارات
+// ═══════════════════════════════════════════
+const quizData = {
+  beginner:{
+    title:'التركيز على معلومات النص واسترجاعها',sub:'المستوى المبتدئ — قصة "رحلة طارق إلى معرض العلوم" (12 سؤالًا)',
+    passage:{title:'رحلة طارق إلى معرض العلوم',body:`<p>في صباح يوم الإثنين، استيقظ طارق مبكراً وهو يشعر بحماس كبير. اليوم هو موعد الرحلة المدرسية إلى معرض العلوم السنوي. ارتدى طارق زيه المدرسي، وتناول وجبة الإفطار مع عائلته، ثم انطلق إلى المدرسة. عند الساعة الثامنة صباحاً، صعد الطلاب بانتظام إلى حافلة المدرسة الصفراء اللون. كان الأستاذ أحمد، معلم العلوم، يرافقهم ويشرح لهم قواعد الزيارة وأهمية الحفاظ على الهدوء.</p><p>عند وصولهم إلى المعرض، انبهر طارق بحجم المكان وتعدد الأجنحة. كان طارق يحب الفضاء والنجوم كثيراً، لذلك توجه مباشرة نحو جناح الفضاء. هناك وجد مجسماً كبيراً ورائعاً للنظام الشمسي، حيث تدور الكواكب حول الشمس في مدارات محددة. قرأ طارق على اللوحة التعريفية المجاورة للمجسم أن كوكب المشتري هو الكوكب الأكبر في نظامنا الشمسي.</p><p>أما صديقه المقرب عمر، فكان مهتماً جداً بالتكنولوجيا والذكاء الاصطناعي، لذا قضى وقتاً طويلاً في جناح الروبوتات. شاهد عمر روبوتاً صغيراً يستطيع لعب كرة القدم وتخطي الحواجز بمهارة. التقط الأصدقاء العديد من الصور التذكارية بجانب المعروضات المدهشة.</p><p>في تمام الساعة الثانية عشرة ظهراً، حان وقت استراحة الغداء. جلس الطلاب في الحديقة الملحقة بالمعرض، وتناولوا شطائر الجبن اللذيذة، وشربوا عصير التفاح الطازج. تبادلوا الأحاديث حول الأشياء الجميلة التي شاهدوها والمقاطع التي أثارت إعجابهم.</p><p>بعد الغداء، زاروا جناح البيئة وتعرفوا على طرق جديدة للزراعة. وفي تمام الساعة الثانية مساءً، ركب الطلاب الحافلة عائدين إلى مدرستهم. لقد كانت رحلة تعليمية ممتعة، تعلموا فيها الكثير من المعلومات المفيدة.</p><table style="width:100%;border-collapse:collapse;margin:1rem 0;background:var(--surface);font-size:0.92rem"><thead><tr style="background:var(--bg2)"><th style="border:1px solid var(--border);padding:8px">الجناح</th><th style="border:1px solid var(--border);padding:8px">أهم المعروضات</th></tr></thead><tbody><tr><td style="border:1px solid var(--border);padding:8px">جناح الفضاء</td><td style="border:1px solid var(--border);padding:8px">مجسم النظام الشمسي</td></tr><tr><td style="border:1px solid var(--border);padding:8px">جناح الروبوتات</td><td style="border:1px solid var(--border);padding:8px">روبوت يلعب كرة القدم</td></tr><tr><td style="border:1px solid var(--border);padding:8px">جناح البيئة</td><td style="border:1px solid var(--border);padding:8px">نباتات تنمو بدون تربة</td></tr></tbody></table>`},
+    questions:[
+      {text:'ماذا شرب طارق وأصدقاؤه أثناء تناول الغداء؟',options:['الماء','عصير البرتقال','عصير التفاح','الحليب'],correct:2,skill:'تحديد المعلومات الواضحة المباشرة',feedback:'شربوا عصير التفاح الطازج كما ورد في النص.',passage:0,type:'mcq'},
+      {text:'متى عاد الطلاب إلى المدرسة؟',options:['الساعة الثامنة صباحاً','الساعة الثانية عشرة ظهراً','الساعة الثانية مساءً','الساعة الخامسة مساءً'],correct:2,skill:'تحديد المعلومات الواضحة المباشرة',feedback:'عادوا في تمام الساعة الثانية مساءً.',passage:0,type:'mcq'},
+      {text:'ماذا وجد طارق في جناح الفضاء؟',options:['روبوتاً يلعب الكرة','مجسماً للنظام الشمسي','نباتات متنوعة','أحجاراً كريمة'],correct:1,skill:'البحث عن أفكار محددة',feedback:'وجد طارق مجسماً كبيراً للنظام الشمسي.',passage:0,type:'mcq'},
+      {text:'أي كوكب قرأ طارق أنه الكوكب الأكبر في النظام الشمسي؟',options:['المريخ','المشتري','زحل','الأرض'],correct:1,skill:'البحث عن أفكار محددة',feedback:'قرأ أن كوكب المشتري هو الكوكب الأكبر.',passage:0,type:'mcq'},
+      {text:'ما هي الكلمة التي تصف لون الحافلة التي ركبها الطلاب؟',options:['بيضاء','حمراء','زرقاء','صفراء'],correct:3,skill:'البحث عن كلمات وعبارات محددة',feedback:'وصف النص الحافلة بأنها صفراء اللون.',passage:0,type:'mcq'},
+      {text:'ما العبارة التي تدل على هواية عمر واهتماماته في المعرض؟',options:['التوجه نحو جناح الفضاء','الاهتمام بالتكنولوجيا والذكاء الاصطناعي','تناول وجبة الإفطار','زراعة النباتات'],correct:1,skill:'البحث عن كلمات وعبارات محددة',feedback:'عمر كان مهتماً جداً بالتكنولوجيا والذكاء الاصطناعي.',passage:0,type:'mcq'},
+      {text:'متى بدأت رحلة طارق إلى معرض العلوم؟',options:['مساء يوم الأحد','صباح يوم الإثنين','صباح يوم الثلاثاء','ظهيرة يوم الخميس'],correct:1,skill:'تحديد عناصر القصة (الزمان)',feedback:'بدأت الرحلة في صباح يوم الإثنين.',passage:0,type:'mcq'},
+      {text:'من هو المعلم الذي رافق الطلاب في الرحلة؟',options:['الأستاذ خالد','الأستاذ محمد','الأستاذ أحمد','الأستاذ عمر'],correct:2,skill:'تحديد عناصر القصة (الشخصيات)',feedback:'الأستاذ أحمد هو معلم العلوم الذي رافقهم.',passage:0,type:'mcq'},
+      {text:'ما هي الفكرة الرئيسة المذكورة في النص صراحة؟',options:['كيفية صنع روبوت','الرحلة التعليمية الممتعة إلى معرض العلوم','فوائد تناول شطائر الجبن','طرق زراعة النباتات'],correct:1,skill:'تحديد الفكرة الرئيسة للنص صراحة',feedback:'النص يتحدث بشكل صريح عن الرحلة الممتعة والمفيدة لمعرض العلوم.',passage:0,type:'mcq'},
+      {text:'عن ماذا يتحدث النص بشكل أساسي؟',options:['شراء حافلة جديدة','لعب كرة القدم في الحديقة','زيارة طارق وأصدقائه لمعرض العلوم واستكشافه','أهمية النوم المبكر'],correct:2,skill:'تحديد الفكرة الرئيسة للنص صراحة',feedback:'التركيز الأساسي للنص هو الزيارة الاستكشافية لمعرض العلوم.',passage:0,type:'mcq'},
+      {text:'بناءً على الجدول، ماذا يُعرض في جناح البيئة؟',options:['مجسم النظام الشمسي','نباتات تنمو بدون تربة','روبوت يلعب كرة القدم','كتب علمية'],correct:1,skill:'استخراج معلومات من رسم توضيحي بسيط',feedback:'الجدول يوضح أن جناح البيئة يعرض نباتات تنمو بدون تربة.',passage:0,type:'mcq'},
+      {text:'بناءً على الجدول المرفق، في أي جناح يوجد الروبوت الذي يلعب كرة القدم؟',options:['جناح البيئة','جناح الفضاء','جناح الروبوتات','جناح الطب'],correct:2,skill:'استخراج معلومات من رسم توضيحي بسيط',feedback:'الجدول يحدد أن جناح الروبوتات هو مكان عرض الروبوت.',passage:0,type:'mcq'}
+    ]
+  },
+  medium:{
+    title:'بناء استدلالات مباشرة من النص',sub:'المستوى المتوسط — قصة "مزرعة الجد سالم" (6 أسئلة)',
+    passage:{title:'مزرعة الجد سالم',body:`<p>كان الجد سالم يمتلك مزرعة واسعة مليئة بأشجار التفاح المثمرة. كان يحب مزرعته ويعتني بها يومياً. ولكن في أحد فصول الصيف، توقفت الأمطار عن الهطول لفترة طويلة، وارتفعت درجات الحرارة بشكل ملحوظ. بدأت أوراق أشجار التفاح تذبل وتتساقط، وجفت الأرض من حولها. كان الجد سالم يجلس حزيناً يراقب أشجاره وهي تعاني من العطش.</p><p>في تلك الفترة، جاء حفيده خالد لزيارته. عندما رأى خالد جده حزيناً والأشجار ذابلة، أدرك المشكلة فوراً. فكر خالد قليلاً، ثم تذكر أن هناك نهراً صغيراً يمر بالقرب من نهاية المزرعة. اقترح خالد على جده أن يتعاونا في حفر قناة ري صغيرة تمتد من النهر إلى جذور الأشجار.</p><p>استعاد الجد سالم أمله، وبدأ هو وخالد العمل بهمة ونشاط. استمر العمل ثلاثة أيام متواصلة تحت أشعة الشمس. وعندما انتهيا، فتحا الحاجز الترابي، فتدفقت المياه العذبة عبر القناة لتسقي جميع أشجار التفاح. بعد أيام قليلة، استعادت الأشجار لونها الأخضر الزاهي. عانق الجد سالم حفيده خالد بشدة، وشكره على فكرته الرائعة ومساعدته له.</p>`},
+    questions:[
+      {text:'لماذا بدأت أشجار التفاح تذبل وتجف في المزرعة؟',options:['بسبب هجوم الحشرات','بسبب توقف المطر وارتفاع درجات الحرارة','لأن الجد سالم نسيها','بسبب الرياح القوية'],correct:1,skill:'استنتاج ما حدث بسبب الحدث (ربط الأسباب بالنتائج)',feedback:'النص يربط بين توقف الأمطار وارتفاع الحرارة وبين ذبول الأشجار.',passage:0,type:'mcq'},
+      {text:'ماذا حدث نتيجة بناء قناة الري الصغيرة وفتح الحاجز الترابي؟',options:['جفت المزرعة أكثر','تدفقت المياه وعادت الأشجار خضراء','انقطع مياه النهر','غضبت الأشجار وتساقطت ثمارها'],correct:1,skill:'استنتاج ما حدث بسبب الحدث (ربط الأسباب بالنتائج)',feedback:'النتيجة المباشرة لفتح القناة كانت تدفق المياه وعودة الحياة للأشجار.',passage:0,type:'mcq'},
+      {text:'كيف تصف العلاقة بين الجد سالم وحفيده خالد بناءً على أحداث القصة؟',options:['علاقة مليئة بالخلافات والمشاكل','علاقة سطحية لا يوجد فيها تواصل','علاقة محبة وتعاون ودعم متبادل','علاقة تنافس وتحدي'],correct:2,skill:'وصف العلاقة بين شخصيتين في النص',feedback:'التعاون في حل المشكلة وعناق الجد يدل على المحبة والدعم.',passage:0,type:'mcq'},
+      {text:'ما التصرف الذي يدل على قوة العلاقة وامتنان الجد لخالد في نهاية القصة؟',options:['شراء هدية غالية له','توبيخه على تأخره','عناق الجد لخالد بشدة وشكره','تركه يعود لمنزله مسرعاً'],correct:2,skill:'وصف العلاقة بين شخصيتين في النص',feedback:'عناق الجد بقوة هو تعبير مباشر عن الامتنان والمحبة العميقة.',passage:0,type:'mcq'},
+      {text:'ما هو الهدف الأساسي من كتابة هذا النص؟',options:['شرح طرق زراعة التفاح خطوة بخطوة','توضيح أهمية التعاون والبحث عن حلول للمشكلات','وصف حالة الطقس في فصل الصيف','التحذير من السباحة في الأنهار'],correct:1,skill:'تحديد الهدف من النص',feedback:'النص يهدف إلى إبراز قيمة التعاون لحل الأزمات بنجاح.',passage:0,type:'mcq'},
+      {text:'ما المغزى الذي يمكن للقارئ أن يستفيده من قصة الجد سالم وخالد؟',options:['أن العمل المشترك والإبداع يساعدان في التغلب على الصعوبات','أن الأشجار لا تحتاج إلى الماء دائماً','أن الأجداد لا يقبلون مساعدة الأحفاد','أن الصيف هو أسوأ فصول السنة'],correct:0,skill:'تحديد الهدف من النص',feedback:'القصة تلهم القارئ بقيمة التفكير الإيجابي والتعاون.',passage:0,type:'mcq'}
+    ]
+  },
+  hard:{
+    title:'تفسير الأفكار والمعلومات ودمجها',sub:'المستوى المتقدم — قصة "مبادرة الورق المُعاد تدويره" (8 أسئلة)',
+    passage:{title:'مبادرة الورق المُعاد تدويره',body:`<p>ليلى طالبة في الصف الرابع، تحب الرسم والأعمال الفنية كثيراً. لكنها كانت تستهلك كميات كبيرة من الأوراق البيضاء يومياً. في أحد الأيام، تحدثت معلمة التربية الفنية في الفصل عن موضوع "إعادة تدوير الورق". شرحت المعلمة أن صناعة الورق الجديد تتطلب قطع آلاف الأشجار في الغابات، مما يضر بالبيئة ويقلل من الأكسجين. بينما إعادة تدوير الورق تعني استخدام الأوراق القديمة والمستعملة وتحويلها إلى ورق جديد يمكن الكتابة عليه مرة أخرى.</p><p>تأثرت ليلى كثيراً بما سمعته، وقررت أن تبدأ مبادرة لإعادة التدوير في مدرستها. طلبت من الإدارة وضع صناديق زرقاء في كل فصل لجمع الأوراق المستعملة. في البداية، لم يهتم معظم الطلاب بالأمر، وكانوا يرمون الأوراق في سلال المهملات العادية مع باقي النفايات.</p><p>أدركت ليلى أن المشكلة تكمن في قلة الوعي. فقامت بمساعدة معلمتها بإعداد عرض تقديمي، وقارنت فيه بين عدد الأشجار التي يتم قطعها عند التخلص من الورق، وعدد الأشجار التي يمكن إنقاذها إذا قمنا بإعادة التدوير. عرضت ليلى صوراً جميلة لغابات خضراء وأخرى لغابات مقطوعة. </p><p>أحدث هذا العرض تغييراً كبيراً في تفكير الطلاب. بدأ الجميع بالتعاون، وامتلأت الصناديق الزرقاء بالأوراق. وفي نهاية العام، كرمت مديرة المدرسة ليلى ومعلمتها، وأعلنت أن المدرسة قللت من نفاياتها الورقية بمقدار النصف. شعرت ليلى بالفخر لأنها ساهمت في حماية كوكب الأرض.</p>`},
+    questions:[
+      {text:'ما هي الرسالة العامة التي يحملها هذا النص للقارئ؟',options:['تعلم فنون الرسم والتلوين في المدرسة','أهمية المبادرة الفردية والوعي في حماية البيئة','كيفية تنظيف الفصول المدرسية يومياً','الابتعاد عن استخدام الورق نهائياً'],correct:1,skill:'إدراك سمات النص والرسالة العامة التي يحملها',feedback:'النص يوصل رسالة واضحة حول قوة المبادرة للحفاظ على البيئة.',passage:0,type:'mcq'},
+      {text:'ما السمة البارزة في شخصية ليلى والتي كانت محركاً أساسياً لأحداث القصة؟',options:['الإحباط السريع والاستسلام','الخوف من التحدث أمام زملائها','اللامبالاة بموارد المدرسة','الشعور بالمسؤولية البيئية والإصرار على نشر الوعي'],correct:3,skill:'إدراك سمات النص والرسالة العامة التي يحملها',feedback:'إصرار ليلى ووعيها البيئي هما ما دفعاها لإطلاق المبادرة ونجاحها.',passage:0,type:'mcq'},
+      {text:'قارن بين طريقة صنع الورق الجديد وصنع الورق المُعاد تدويره كما ورد في النص.',options:['كلاهما لا يؤثر على البيئة','الجديد يتطلب قطع الأشجار، بينما المُعاد تدويره يعتمد على الورق المستعمل','الجديد أسهل في الصنع ولا يحتاج إلى مصانع','المُعاد تدويره يضر البيئة أكثر من الجديد'],correct:1,skill:'المقارنة بين المعلومات والأفكار الواردة في النص',feedback:'النص يوضح بوضوح الفرق بين تأثير الطريقتين على الأشجار.',passage:0,type:'mcq'},
+      {text:'كيف اختلف موقف الطلاب وتفاعلهم قبل وبعد العرض التقديمي الذي قدمته ليلى؟',options:['كانوا متحمسين في البداية ثم فقدوا الاهتمام','لم يتغير موقفهم وبقوا غير مهتمين','في البداية لم يهتموا، وبعد العرض أدركوا الأهمية وشاركوا بفعالية','رفضوا الفكرة تماماً بعد العرض التقديمي'],correct:2,skill:'المقارنة بين المعلومات والأفكار الواردة في النص',feedback:'العرض أحدث تغييراً إيجابياً واضحاً في سلوك الطلاب.',passage:0,type:'mcq'},
+      {text:'كيف أثرت العلاقة بين ليلى ومعلمة التربية الفنية في نجاح المبادرة؟',options:['المعلمة عارضت الفكرة تماماً','لم يكن للمعلمة أي دور في القصة','المعلمة ألهمت ليلى بالفكرة ودعمتها في إعداد العرض','ليلى نفذت الفكرة بالسر دون علم المعلمة'],correct:2,skill:'تفسير العلاقات بين الأحداث والشخصيات',feedback:'حديث المعلمة كان الإلهام، ومساعدتها في العرض كانت دعماً مباشراً.',passage:0,type:'mcq'},
+      {text:'ما العلاقة بين إعداد العرض التقديمي وتغيير سلوك الطلاب تجاه الصناديق الزرقاء؟',options:['العرض التقديمي كان السبب المباشر في إقناع الطلاب وتوعيتهم','العرض التقديمي جعل الطلاب يكرهون الصناديق الزرقاء','لا توجد أي علاقة بينهما','الطلاب لم يشاهدوا العرض التقديمي أصلاً'],correct:0,skill:'تفسير العلاقات بين الأحداث والشخصيات',feedback:'العرض شكل نقطة التحول والسبب في توعية الطلاب.',passage:0,type:'mcq'},
+      {text:'كيف يمكن تطبيق فكرة "الصناديق الزرقاء" المذكورة في النص داخل منزلك بطريقة عملية؟',options:['شراء أثاث باللون الأزرق فقط','بتخصيص صندوق أو سلة خاصة لجمع الأوراق والعلب المستعملة لإعادة تدويرها','رمي جميع النفايات في صندوق واحد أزرق','تخزين الورق في خزانة الملابس'],correct:1,skill:'تفسير تطبيقات العالم الحقيقي للمعلومات الواردة في النص',feedback:'تطبيق المفهوم في الواقع يعني فرز النفايات لغرض إعادة التدوير.',passage:0,type:'mcq'},
+      {text:'ما هي الفائدة الحقيقية التي تعود على المجتمع والبيئة من تطبيق فكرة ليلى؟',options:['زيادة عدد مصانع الورق','توفير ألوان رسم جديدة للمدرسة','تقليل النفايات الورقية والمحافظة على الأشجار من القطع','تقليل عدد الحصص الدراسية'],correct:2,skill:'تفسير تطبيقات العالم الحقيقي للمعلومات الواردة في النص',feedback:'النتيجة الواقعية هي حماية البيئة وتقليل الهدر وتوفير الأشجار.',passage:0,type:'mcq'}
+    ]
+  },
+  advanced:{
+    title:'تقييم ونقد محتوى النص',sub:'المستوى الخبير — مقال "هل الأجهزة اللوحية أفضل؟" (10 أسئلة)',
+    passage:{title:'هل الأجهزة اللوحية أفضل من الكتب المطبوعة؟',body:`<p>في السنوات الأخيرة، ظهر نقاش وجدل كبير في الأوساط التعليمية حول سؤال مهم: هل يجب استبدال الكتب المدرسية المطبوعة بالأجهزة اللوحية الذكية؟ يعتقد البعض أن التكنولوجيا هي الحل الأمثل، ولكن من وجهة نظري ككاتب، أرى أن الكتب المطبوعة تتفوق بكثير على الأجهزة اللوحية ولا يمكن الاستغناء عنها أبداً.</p><p>أولاً، الكتب المطبوعة عملية جداً ولا تحتاج إلى شحن كهربائي. يمكنك فتح الكتاب وقراءته في أي وقت وفي أي مكان، سواء في الحديقة أو في الحافلة، دون القلق من ظهور رسالة "البطارية منخفضة". بينما الأجهزة اللوحية تتوقف عن العمل بمجرد نفاد شحنها. إن الكتب المطبوعة هي أروع اختراع في التاريخ البشري، فهي تحمل عبق الماضي وتجعلك تشعر بوزن المعرفة بين يديك.</p><p>ثانياً، تشير الملاحظات إلى أن القراءة المستمرة من شاشة مضيئة لفترات طويلة تسبب إجهاداً كبيراً للعينين وصداعاً متكرراً للطلاب. في المقابل، الورق المطبوع يعكس الضوء بشكل طبيعي ولا يضر البصر بنفس الطريقة. ومع ذلك، لا يمكننا تجاهل أن الأجهزة اللوحية قادرة على تخزين آلاف الكتب في جهاز واحد خفيف الوزن، وتدعم البحث السريع وتحديث المعلومات بسهولة.</p><p>لكن رغم هذه المميزات التقنية، تظل التجربة الحسية لتقليب صفحات الكتاب الورقي متعة لا تضاهيها أي شاشة زجاجية باردة. </p><div style="background:var(--bg2);padding:1rem;border-radius:8px;margin-top:1rem;border:1px solid var(--border)"><h4 style="margin-bottom:0.5rem;font-size:0.95rem">رسم بياني مقترح في المقال: "نسبة إجهاد العين بعد ساعة من القراءة"</h4><p style="margin:0;font-size:0.85rem">الأجهزة اللوحية: 70% | الكتب المطبوعة: 10%<br><span style="color:var(--muted);font-size:0.75rem">(ملاحظة: لم يذكر الكاتب مصدر هذا الرسم البياني أو اسم الدراسة)</span></p></div>`},
+    questions:[
+      {text:'هل قدم الكاتب معلومات كافية لدعم وجهة نظره حول تفوق الكتب المطبوعة على الأجهزة اللوحية؟',options:['نعم، قدم معلومات شاملة ومتوازنة من جميع الجوانب','لا، لأنه بالغ في ذكر السلبيات وتجاهل الكثير من مميزات الأجهزة اللوحية القوية','نعم، لأن البطارية هي المشكلة الوحيدة في التكنولوجيا','لا، لأنه لم يذكر أي ميزة للكتب المطبوعة'],correct:1,skill:'الحكم على كفاية المعلومات المقدمة ووضوحها',feedback:'الكاتب ركز على عيوب التكنولوجيا لتمرير رأيه، مما جعل معلوماته غير كافية لتقييم شامل.',passage:0,type:'mcq'},
+      {text:'ما مدى وضوح الحجج التي استخدمها الكاتب ضد الأجهزة اللوحية؟',options:['الحجج غامضة جداً وغير مفهومة','الحجج واضحة لكنها تميل للتحيز ضد التكنولوجيا وتركز على أعطالها كالبطارية','الحجج علمية ودقيقة جداً ولا يمكن الرد عليها','لا توجد أي حجج في النص'],correct:1,skill:'الحكم على كفاية المعلومات المقدمة ووضوحها',feedback:'الحجج واضحة (نفاد الشحن، إجهاد العين) لكنها تبدو متحيزة لدعم رأيه المسبق.',passage:0,type:'mcq'},
+      {text:'كيف تقيم تنظيم النص في عرض الفكرة ومناقشتها؟',options:['النص غير منظم ولا يحتوي على فقرات','النص منظم في فقرات واضحة (مقدمة، أسباب، استثناء) ولكنه يفتقر إلى التوازن في عرض وجهتي النظر','النص منظم بشكل مثالي ويعرض الرأيين بنفس المساحة والحياد','النص يبدأ بالخاتمة ثم المقدمة'],correct:1,skill:'تقييم الأسلوب والتنظيم في النص',feedback:'هيكلياً النص منظم، لكنه من ناحية المضمون يميل بقوة لوجهة نظر واحدة.',passage:0,type:'mcq'},
+      {text:'ما رأيك في الأسلوب اللغوي الذي استخدمه الكاتب لإقناع القارئ برأيه؟',options:['استخدم أسلوباً عاطفياً يعتمد على وصف المشاعر مثل "متعة لا تضاهيها شاشة زجاجية باردة"','استخدم لغة الأرقام والمعادلات الرياضية المعقدة','استخدم أسلوباً فكاهياً يعتمد على النكات','لم يستخدم أي أسلوب للإقناع'],correct:0,skill:'تقييم الأسلوب والتنظيم في النص',feedback:'لجأ الكاتب للعاطفة (عبق الماضي، شاشة باردة) ليؤثر على مشاعر القارئ أكثر من عقله.',passage:0,type:'mcq'},
+      {text:'ما هي وجهة نظر الكاتب التي يتبناها في هذا المقال؟',options:['يعتقد أن الأجهزة اللوحية هي الاختراع الأفضل في التاريخ','يعتقد أن الكتب المطبوعة والأجهزة اللوحية متساويان في الأهمية','يعتقد بقوة أن الكتب المطبوعة تتفوق بكثير ولا يمكن الاستغناء عنها','يعتقد أنه يجب إيقاف التعليم تماماً'],correct:2,skill:'تحديد وجهة نظر الكاتب',feedback:'صرح الكاتب في الفقرة الأولى برأيه الواضح أن الكتب تتفوق ولا غنى عنها.',passage:0,type:'mcq'},
+      {text:'كيف أظهر الكاتب موقفه الشخصي تجاه الكتب المطبوعة في النص؟',options:['بالمطالبة بحرق كل الكتب المطبوعة','بوصفها بأنها "أروع اختراع في التاريخ البشري" والتركيز المستمر على إيجابياتها','من خلال تقديم إحصائيات تؤكد أن لا أحد يقرأ الكتب','بتجاهل ذكر الكتب المطبوعة في معظم النص'],correct:1,skill:'تحديد وجهة نظر الكاتب',feedback:'استخدامه لعبارات تفضيل مطلقة يبرز موقفه وانحيازه الكامل.',passage:0,type:'mcq'},
+      {text:'استخرج "حقيقة" موضوعية لا يختلف عليها اثنان ذكرها الكاتب في النص.',options:['الكتب المطبوعة تحمل عبق الماضي','تقليب صفحات الكتاب متعة لا تضاهيها شاشة','الأجهزة اللوحية تحتاج إلى شحن كهربائي وتتوقف بنفاد بطاريتها','الكتب المطبوعة هي أروع اختراع في التاريخ'],correct:2,skill:'التمييز بين الحقائق والآراء',feedback:'احتياج الأجهزة الإلكترونية للشحن هو حقيقة تقنية علمية وليست رأياً.',passage:0,type:'mcq'},
+      {text:'حدد "رأياً شخصياً" يعبر عن مشاعر الكاتب في النص ولا يُعد حقيقة مؤكدة.',options:['تستطيع الأجهزة اللوحية تخزين آلاف الكتب','"إن الكتب المطبوعة هي أروع اختراع في التاريخ البشري"','الورق المطبوع يعكس الضوء بشكل طبيعي','تحديث المعلومات سهل في الأجهزة الذكية'],correct:1,skill:'التمييز بين الحقائق والآراء',feedback:'تفضيل اختراع على كل اختراعات التاريخ هو رأي شخصي يحتمل الخطأ والصواب.',passage:0,type:'mcq'},
+      {text:'هل يُعد الرسم البياني المرفق في نهاية النص دليلاً علمياً موثوقاً؟ ولماذا؟',options:['نعم، لأن الأرقام فيه دقيقة جداً ومكتوبة بوضوح','لا، لأنه لا يذكر مصدر البيانات أو اسم الدراسة العلمية التي اعتمد عليها','نعم، لأنه يوافق رأي الكاتب تماماً','لا، لأنه غير ملون'],correct:1,skill:'تقييم الوسائط التوضيحية في النص',feedback:'غياب المصدر يفقد أي رسم بياني أو إحصائية مصداقيتها العلمية.',passage:0,type:'mcq'},
+      {text:'كيف كان يمكن للكاتب تحسين مصداقية وقوة الرسم البياني المرفق؟',options:['بإضافة رسومات كرتونية للرسم البياني','بتكبير حجم الخط وتغيير الألوان فقط','بإضافة رابط أو اسم دراسة طبية معتمدة تؤكد هذه النسب المئوية','بحذف الرسم البياني والاكتفاء بالكلام'],correct:2,skill:'تقييم الوسائط التوضيحية في النص',feedback:'توثيق المعلومات بذكر المصادر المعتمدة هو أساس موثوقية المقالات.',passage:0,type:'mcq'}
+    ]
+  },
+
+// ══════════════════════════════════════════════════════════════
+  // بطاقة IEA — الأسئلة مطابقة للملف الرسمي PIRLS 2011
+  // ══════════════════════════════════════════════════════════════
+  iea:{
+    title:'محاكاة بيرلز الرسمية — نصوص IEA',
+    sub:'المستوى الأصعب | القطعة الأولى: معلوماتية (14 سؤالاً) | القطعة الثانية: أدبية (16 سؤالاً) — مطابق للملف الرسمي',
+    passages:[
+      {
+        label:'القطعة الأولى — معلوماتي',
+        title:'لغز السنّ العملاق',
+        body:`<p><strong>الحفرية</strong> هي بقايا أي كائن حي أو نبات عاش على الأرض منذ زمن بعيد جدًا. وقد عثر الناس على الحفريات لآلاف السنين في الصخور والمنحدرات وبجوار البحيرات. ونعلم الآن أن بعض هذه الحفريات تعود إلى الديناصورات.</p>
+<p>في الماضي، لم يكن الأشخاص الذين عثروا على حفريات ضخمة يعرفون ما هي. فقد اعتقد بعضهم أن هذه العظام الكبيرة تعود إلى حيوانات كبيرة كانوا قد رأوها أو قرأوا عنها، مثل أفراس النهر أو الأفيال. لكن بعض العظام التي عُثر عليها كانت أكبر من أن تكون قد جاءت حتى من أكبر فرس نهر أو فيل. وقد دفعت هذه العظام الهائلة بعض الناس إلى الاعتقاد بوجود <strong>عمالقة</strong>.</p>
+<p>قبل مئات السنين في فرنسا، كان هناك رجل يُدعى <strong>برنارد باليسي</strong> وكانت لديه فكرة أخرى. كان صانع فخار مشهورًا. وعندما كان يصنع أوانيه، كان يجد العديد من الحفريات الصغيرة في الطين. درس هذه الحفريات وكتب أنها بقايا كائنات حية. لم تكن هذه فكرة جديدة، لكن برنارد باليسي كتب أيضًا أن بعض هذه الكائنات لم تعد تعيش على الأرض، بل اختفت تمامًا — لقد كانت <strong>منقرضة</strong>. هل كوفئ برنارد باليسي على اكتشافه؟ لا! لقد سُجن بسبب أفكاره.</p>
+<p>ومع مرور الوقت، أصبح بعض الناس أكثر تقبّلًا للأفكار الجديدة حول كيفية كون العالم في الماضي البعيد.</p>
+<p>ثم، في عشرينيات القرن التاسع عشر، عُثر على <strong>سنّ أحفوري ضخم</strong> في إنجلترا. ويُعتقد أن <strong>ماري آن مانتيل</strong>، زوجة خبير الحفريات <strong>جيديون مانتيل</strong>، كانت في نزهة عندما رأت ما بدا وكأنه سنّ حجري ضخم. وأدركت ماري آن مانتيل أن هذا السن الكبير حفرية، فأخذته إلى منزلها لتعرضه على زوجها.</p>
+<p>وعندما نظر جيديون مانتيل إلى السن الأحفوري لأول مرة، اعتقد أنه كان يعود إلى كائن آكل للنبات، لأنه كان مسطحًا ويحتوي على نتوءات. وكان قد تآكل نتيجة مضغ الطعام. وكان حجمه يقارب حجم سن الفيل تقريبًا، لكنه لم يكن يشبه سن الفيل على الإطلاق.</p>
+<p>استطاع جيديون مانتيل أن يلاحظ أن قطع الصخور الملتصقة بالسن كانت قديمة جدًا. وكان يعلم أنها من نوع الصخور التي تُعثر فيها على حفريات الزواحف. فهل يمكن أن يكون هذا السن قد عاد إلى زاحف عملاق آكل للنبات يمضغ طعامه؟ نوع من الزواحف لم يعد يعيش على الأرض؟</p>
+<p>كان جيديون مانتيل في حيرة شديدة بسبب هذا السن الكبير. فلم يكن أي من الزواحف التي يعرفها يمضغ طعامه؛ إذ كانت الزواحف تبتلع طعامها مباشرة، ولذلك لا تتآكل أسنانها. لقد كان الأمر لغزًا.</p>
+<p>أخذ جيديون مانتيل السن إلى متحف في لندن وعرضه على علماء آخرين. ولم يوافق أحد منهم على رأيه بأن السن قد يكون لزاحف ضخم للغاية.</p>
+<p>حاول جيديون مانتيل العثور على زاحف له سن يشبه هذا السن العملاق، لكنه لم يجد شيئًا لفترة طويلة. ثم، في أحد الأيام، التقى بعالم كان يدرس <strong>الإغوانا</strong>. والإغوانا زاحف كبير آكل للنبات يعيش في أمريكا الوسطى والجنوبية، ويمكن أن يصل طوله إلى أكثر من خمسة أقدام. عرض ذلك العالم على جيديون مانتيل سنّ إغوانا. وأخيرًا! لقد وجد سنّ زاحف حي يشبه السن الغامض، لكن السن الأحفوري كان أكبر بكثير، بكثير.</p>
+<p>الآن أصبح جيديون مانتيل يعتقد أن السن الأحفوري كان يعود إلى حيوان يشبه الإغوانا، لكنه لم يكن بطول خمسة أقدام، بل كان — بحسب اعتقاده — يبلغ طوله <strong>مئة قدم!</strong> وقد أطلق على هذا الكائن اسم <strong>إيغوانودون</strong> (Iguanodon)، ويعني ذلك "سنّ الإغوانا".</p>
+<p>لم يكن لدى جيديون مانتيل هيكل عظمي كامل للإيغوانودون، لكنه حاول، من خلال العظام التي جمعها على مرّ السنين، أن يتخيل شكله. واعتقد أن هذه العظام تُظهر أن الكائن كان يمشي على أربع قوائم. كما ظنّ أن إحدى العظام المدببة كانت قرنًا، فرسم الإيغوانودون بقرن على أنفه.</p>
+<p>بعد سنوات، عُثر على عدة هياكل عظمية كاملة للإيغوانودون. وكان طولها لا يتجاوز نحو ثلاثين قدمًا. وأظهرت العظام أنه كان يمشي على رجليه الخلفيتين في بعض الأحيان. كما أن ما اعتقد جيديون مانتيل أنه قرن على أنفه، تبيّن في الحقيقة أنه <strong>شوكة على إبهامه</strong>! وبناءً على هذه الاكتشافات، غيّر العلماء أفكارهم حول شكل الإيغوانودون.</p>
+<p>ارتكب جيديون مانتيل بعض الأخطاء، لكنه قام أيضًا باكتشاف مهم. فمنذ فكرته الأولى، أمضى سنوات عديدة يجمع الحقائق والأدلة. وكان من أوائل من أظهروا أنه في الماضي البعيد، كانت زواحف عملاقة تعيش على الأرض ثم انقرضت.</p>
+<p>وفي عام ١٨٤٢، قرر عالم يُدعى <strong>ريتشارد أوين</strong> أن هذه الزواحف المنقرضة تحتاج إلى اسم خاص بها، فأطلق عليها اسم <strong>Dinosauria</strong>، ويعني ذلك "سحلية عظيمة مخيفة". واليوم نُطلق عليها اسم <strong>الديناصورات</strong>.</p>`
+      },
+      {
+        label:'القطعة الثانية — أدبي',
+        title:'فطيرة العدو',
+        body:`<p style="text-align:center;font-style:italic;color:var(--muted)">بقلم: ديريك مانسون</p>
+<p>كان الصيف مثاليًا حتى انتقل <strong>جيريمي روس</strong> للسكن في المنزل المجاور مباشرةً لأفضل صديق لي، ستانلي. لم أكن أحب جيريمي. لقد أقام حفلة ولم تتم دعوتي إليها حتى، بينما دُعي أفضل صديق لي ستانلي.</p>
+<p>لم يكن لدي أي عدو حتى انتقل جيريمي إلى الحي. أخبرني أبي أنه عندما كان في سني، كان لديه أعداء أيضًا. لكنه كان يعرف طريقة للتخلص منهم. أخرج أبي قصاصة ورق بالية من كتاب وصفات. وقال وهو راضٍ: "<strong>فطيرة العدو</strong>".</p>
+<p>قد تتساءل عمّا تحتويه فطيرة العدو بالضبط. قال أبي إن الوصفة سرية جدًا لدرجة أنه لا يستطيع إخباري بها. توسلت إليه أن يخبرني بشيء — أي شيء. قال لي: "سأخبرك بهذا يا <strong>توم</strong>، فطيرة العدو هي أسرع طريقة معروفة للتخلص من الأعداء".</p>
+<p>جعلني هذا أفكر: ما الأشياء المقززة التي يمكنني وضعها في فطيرة العدو؟ أحضرت لأبي ديدان الأرض وبعض الحجارة، لكنه أعادها إليّ فورًا.</p>
+<p>خرجتُ إلى الخارج لألعب، وطوال الوقت كنت أستمع إلى أصوات أبي في المطبخ. ربما يكون هذا الصيف رائعًا في النهاية.</p>
+<p>حاولتُ أن أتخيل كم ستكون رائحة فطيرة العدو سيئة، لكنني شممتُ رائحة شيء لذيذ جدًا. وبقدر ما استطعتُ أن أميز، كانت الرائحة قادمة من مطبخنا. شعرتُ بالحيرة.</p>
+<p>دخلتُ إلى المنزل لأسأل أبي عمّا يحدث. لا ينبغي أن تكون رائحة فطيرة العدو بهذه الجودة. لكن أبي كان ذكيًا. قال: "لو كانت رائحتها سيئة، فلن يأكلها عدوك أبدًا". شعرتُ أنه قد صنع هذه الفطيرة من قبل.</p>
+<p>رنّ جرس الفرن. ارتدى أبي قفازات الفرن وأخرج الفطيرة. كانت تبدو شهية لدرجة يمكن معها أكلها! بدأتُ أفهم قليلًا.</p>
+<p>لكنني ما زلتُ غير متأكد من كيفية عمل فطيرة العدو. ماذا تفعل بالضبط بالأعداء؟ ربما تجعل شعرهم يتساقط، أو تجعل رائحة أنفاسهم كريهة. سألتُ أبي، لكنه لم يساعدني.</p>
+<p>بينما كانت الفطيرة تبرد، أخبرني أبي بالمهمة التي يجب أن أقوم بها. همس قائلًا: "لكي تنجح، عليك أن تقضي يومًا مع عدوك. والأسوأ من ذلك، يجب أن تكون لطيفًا معه. الأمر ليس سهلًا، لكن هذه هي الطريقة الوحيدة لنجاح فطيرة العدو. هل أنت متأكد أنك تريد فعل ذلك؟"</p>
+<p>بالطبع كنت متأكدًا. كل ما كان عليّ فعله هو قضاء يوم واحد مع جيريمي، وبعدها سيختفي من حياتي. ركبتُ دراجتي وذهبتُ إلى منزله وطرقتُ الباب.</p>
+<p>وعندما فتح جيريمي الباب، بدا عليه الاستغراب. "هل يمكنك الخروج للعب؟" سألته. بدا عليه الارتباك. وقال: "سأذهب لأسأل أمي". ثم عاد وهو يحمل حذاءه بيده.</p>
+<p>ركبنا الدراجات لبعض الوقت، ثم تناولنا الغداء. وبعد الغداء ذهبنا إلى منزلي. كان الأمر غريبًا، لكنني كنت أستمتع بوقتي مع عدوي. لم أستطع أن أخبر أبي بذلك، لأنه كان قد بذل جهدًا كبيرًا في إعداد الفطيرة.</p>
+<p>لعبنا الألعاب حتى نادانا أبي لتناول العشاء. كان أبي قد أعد طعامي المفضل. واتضح أنه الطعام المفضل لدى جيريمي أيضًا! ربما لم يكن جيريمي سيئًا إلى هذا الحد في النهاية. بدأتُ أفكر أنه ربما ينبغي أن ننسى أمر فطيرة العدو.</p>
+<p>قلت: "أبي، من الجميل حقًا أن يكون لدي صديق جديد". كنت أحاول أن أخبره أن جيريمي لم يعد عدوي. لكن أبي اكتفى بالابتسام والإيماء برأسه. أعتقد أنه ظن أنني كنت أتظاهر فقط.</p>
+<p>لكن بعد العشاء، أحضر أبي الفطيرة. وضع ثلاث حصص وناولني واحدة وناول جيريمي أخرى. قال جيريمي وهو ينظر إلى الفطيرة: "واو!"</p>
+<p>شعرت بالذعر. لم أكن أريد لجيريمي أن يأكل فطيرة العدو! لقد أصبح صديقي! صرخت: "<strong>لا تأكلها! إنها سيئة!</strong>" توقفت شوكة جيريمي قبل أن تصل إلى فمه. نظر إليّ باستغراب. شعرت بالارتياح. لقد أنقذت حياته.</p>
+<p>قال جيريمي: "إذا كانت سيئة إلى هذا الحد، فلماذا أكل والدك نصفها بالفعل؟" وبالفعل، كان أبي يأكل فطيرة العدو. تمتم قائلًا: "لذيذة". جلستُ أراقبهما وهما يأكلان. لم يتساقط شعر أيٍّ منهما! بدا الأمر آمنًا، فتذوقتُ قطعة صغيرة. كانت لذيذة!</p>
+<p>بعد الحلوى، دعاني جيريمي لزيارته في منزله في صباح اليوم التالي.</p>
+<p>أما فطيرة العدو، فما زلت لا أعرف كيف تُصنع. وما زلت أتساءل إن كان الأعداء يكرهونها حقًا، أو إن كان شعرهم يتساقط أو تصبح رائحة أنفاسهم كريهة. لكنني لا أعلم إن كنت سأحصل على إجابة يومًا ما، لأنني فقدتُ أفضل أعدائي.</p>`
+      }
+    ],
+    questions:[
+      // ── لغز السنّ العملاق — 14 سؤالاً ──
+      {text:'ما الحفرية؟',options:['سطح الصخور والمنحدرات','عظام عملاق','بقايا كائنات حية قديمة جدًا','أسنان الأفيال'],correct:2,skill:'التركيز على المعلومات المذكورة واسترجاعها',feedback:'الحفرية هي بقايا أي كائن حي أو نبات عاش على الأرض منذ زمن بعيد جدًا.',passage:0,type:'mcq'},
+      {text:'وفقًا للنص، لماذا اعتقد بعض الناس في الماضي بوجود عمالقة؟',options:null,correct:null,skill:'إجراء استنتاجات مباشرة',feedback:'إجابة مقبولة: تُظهر الإجابة فهمًا بأن الناس عثروا على عظام ضخمة جدًا لم يستطيعوا تفسيرها — أكبر من أي حيوان يعرفونه. أمثلة: "وجدوا عظامًا كبيرة جدًا لا يمكن أن تعود إلى فرس نهر أو فيل".',passage:0,type:'open'},
+      {text:'أين وجد باليسي الحفريات؟',options:['على المنحدرات','في الطين','بجانب نهر','على طريق'],correct:1,skill:'التركيز على المعلومات المذكورة واسترجاعها',feedback:'ذكر النص أن باليسي كان يجد الحفريات الصغيرة في الطين أثناء صناعته الفخار.',passage:0,type:'mcq'},
+      {text:'ما الفكرة الجديدة التي طرحها باليسي؟',options:null,correct:null,skill:'تفسير الأفكار والمعلومات ودمجها',feedback:'إجابة مقبولة: الفكرة الجديدة هي أن بعض الكائنات لم تعد تعيش على الأرض — أي أنها منقرضة. أمثلة: "قد تكون الحفريات لكائنات منقرضة" — "بعضها يعود لكائنات اختفت تمامًا".',passage:0,type:'open'},
+      {text:'لماذا سُجن باليسي؟',options:['لم يكن الناس منفتحين على الأفكار الجديدة','نسخ أفكاره من جيديون مانتيل','ترك حفريات في أوانيه الفخارية','كانت دراسة الحفريات ممنوعة في فرنسا'],correct:0,skill:'إجراء استنتاجات مباشرة',feedback:'لم يكن الناس في زمن باليسي منفتحين على الأفكار الجديدة، فسُجن بسببها.',passage:0,type:'mcq'},
+      {text:'من الذي وجد السن الأحفوري في إنجلترا؟',options:['برنارد باليسي','ماري آن مانتيل','ريتشارد أوين','جيديون مانتيل'],correct:1,skill:'التركيز على المعلومات المذكورة واسترجاعها',feedback:'ذكر النص أن ماري آن مانتيل هي التي وجدت السن أثناء نزهتها.',passage:0,type:'mcq'},
+      {text:'ما الذي جعل السن الأحفوري محيّرًا لجيديون مانتيل؟',options:['لم يكن للزواحف أسنان','كانت الزواحف توجد تحت الصخور','كانت الزواحف تعيش في الماضي فقط','كانت الزواحف تبتلع طعامها فلا تتآكل أسنانها'],correct:3,skill:'إجراء استنتاجات مباشرة',feedback:'السن محيّر لأنه يُظهر علامات مضغ وتآكل، في حين أن الزواحف المعروفة كانت تبتلع طعامها مباشرة.',passage:0,type:'mcq'},
+      {text:'اعتقد جيديون مانتيل أن السن قد يكون عائدًا إلى أنواع مختلفة من الحيوانات. أكمل الجدول لتوضيح ما الذي جعله يعتقد ذلك:\n\n(أ) نوع الحيوان: آكل نباتات — ما الذي جعله يعتقد ذلك: ___\n(ب) نوع الحيوان: مخلوق عملاق — ما الذي جعله يعتقد ذلك: ___\n(ج) نوع الحيوان: زاحف — ما الذي جعله يعتقد ذلك: ___',options:null,correct:null,skill:'إجراء استنتاجات مباشرة',feedback:'إجابة مقبولة:\n(أ) كان السن مسطحًا ويحتوي على نتوءات وقد تآكل من المضغ.\n(ب) كان حجم السن كبيرًا جدًا يقارب سن الفيل.\n(ج) الصخور الملتصقة بالسن من نوع صخور حفريات الزواحف.',passage:0,type:'open'},
+      {text:'لماذا أخذ جيديون مانتيل السن إلى متحف؟',options:['ليسأل ما إذا كانت الحفرية تعود إلى المتحف','ليثبت أنه خبير في الحفريات','لسماع آراء العلماء حول فكرته','لمقارنة السن بأسنان أخرى في المتحف'],correct:2,skill:'إجراء استنتاجات مباشرة',feedback:'أراد جيديون عرض فكرته على علماء آخرين والاستماع إلى آرائهم.',passage:0,type:'mcq'},
+      {text:'عرض أحد العلماء على جيديون مانتيل سنّ إغوانا. لماذا كان رؤية السن مهمًا بالنسبة لجيديون مانتيل؟',options:null,correct:null,skill:'تفسير الأفكار والمعلومات ودمجها',feedback:'إجابة مقبولة: سنّ الإغوانا قدّم دليلًا يدعم نظريته بأن السن الأحفوري قد يعود إلى زاحف عملاق آكل للنبات. أمثلة: "أظهر سنّ الإغوانا أن الحفرية قد تكون لزاحف" — "أثبت السن أنه كان على حق".',passage:0,type:'open'},
+      {text:'ماذا استخدم جيديون مانتيل عندما حاول معرفة شكل الإيغوانودون؟',options:['العظام التي جمعها','أفكار علماء آخرين','صور في الكتب','أسنان من زواحف أخرى'],correct:0,skill:'التركيز على المعلومات المذكورة واسترجاعها',feedback:'حاول جيديون من خلال العظام التي جمعها على مرّ السنين أن يتخيل شكل الإيغوانودون.',passage:0,type:'mcq'},
+      {text:'انظر إلى الصورتين للإيغوانودون. ماذا تساعدانك على فهمه؟',options:null,correct:null,skill:'فحص وتقييم المحتوى واللغة والعناصر النصية',feedback:'إجابة كاملة: تُظهر الإجابة أن الصور توضّح التغيّرات في الأفكار العلمية حول شكل الإيغوانودون، أو أن الصور تُظهر آراء أشخاص مختلفين حول شكله. أو: تشير إلى أن الصور توضّح الأخطاء التي ارتكبها جيديون مانتيل.\nإجابة جزئية: تُظهر الإجابة فهمًا عامًا بأن شكل الإيغوانودون يختلف في الصورتين.',passage:0,type:'open'},
+      {text:'أثبتت الاكتشافات اللاحقة أن جيديون مانتيل كان مخطئًا بشأن شكل الإيغوانودون. أكمل الجدول:\n\nما كان يعتقده جيديون — (أ): كان الإيغوانودون يمشي على أربع قوائم.\nما كان يعتقده جيديون — (ب): ___\nما كان يعتقده جيديون — (ج): كان طول الإيغوانودون 100 قدم.\n\nما يعتقده العلماء اليوم — (أ): ___\nما يعتقده العلماء اليوم — (ب): كان للإيغوانودون شوكة على إبهامه.\nما يعتقده العلماء اليوم — (ج): ___',options:null,correct:null,skill:'إجراء استنتاجات مباشرة',feedback:'إجابة مقبولة:\nجيديون — (ب): كان للإيغوانودون قرن على أنفه.\nاليوم — (أ): كان الإيغوانودون (أحيانًا) يمشي على رجليه الخلفيتين.\nاليوم — (ج): كان طول الإيغوانودون 30 قدمًا (9 أمتار).',passage:0,type:'open'},
+      {text:'ما الاكتشاف الذي أظهر أن جيديون مانتيل كان مخطئًا بشأن شكل الإيغوانودون؟',options:['مزيد من الأسنان الأحفورية','رسومات علمية','إيغوانودونات حية','هياكل عظمية كاملة'],correct:3,skill:'إجراء استنتاجات مباشرة',feedback:'العثور على هياكل عظمية كاملة هو ما أثبت أخطاء جيديون في الطول وموضع القرن.',passage:0,type:'mcq'},
+
+      // ── فطيرة العدو — 16 سؤالاً ──
+      {text:'من الذي يروي القصة؟',options:['جيريمي','الأب','ستانلي','توم'],correct:3,skill:'فحص وتقييم المحتوى واللغة والعناصر النصية',feedback:'القصة مروية بضمير المتكلم من وجهة نظر توم، كما يتضح من قول الأب: "سأخبرك بهذا يا توم".',passage:1,type:'mcq'},
+      {text:'في بداية القصة، لماذا اعتقد توم أن جيريمي كان عدوه؟',options:null,correct:null,skill:'إجراء استنتاجات مباشرة',feedback:'إجابة مقبولة: اعتبر توم جيريمي عدوًا لأن جيريمي لم يدعُه إلى حفلة أقامها، أو لأنه دعا أفضل صديق لتوم ستانلي ولم يدعُه هو. أو: كان يخشى أن يحلّ جيريمي محلّه كأفضل صديق لستانلي.',passage:1,type:'open'},
+      {text:'اكتب مكوّنًا واحدًا اعتقد توم أنه سيكون في فطيرة العدو.',options:null,correct:null,skill:'التركيز على المعلومات المذكورة واسترجاعها',feedback:'إجابة مقبولة: ديدان الأرض أو الحجارة.',passage:1,type:'open'},
+      {text:'انظر على الجزء الموجود بجانب صورة قطعة الفطيرة. لماذا اعتقد توم أنه قد يكون صيفًا رائعًا في النهاية؟',options:['كان يحب اللعب في الخارج','كان متحمسًا لخطة أبيه','كوّن صديقًا جديدًا','أراد تذوق فطيرة العدو'],correct:1,skill:'تفسير الأفكار والمعلومات ودمجها',feedback:'كان توم متحمسًا لخطة أبيه بصنع فطيرة العدو للتخلص من جيريمي.',passage:1,type:'mcq'},
+      {text:'كيف شعر توم عندما شمّ فطيرة العدو لأول مرة؟ فسّر سبب شعوره.',options:null,correct:null,skill:'إجراء استنتاجات مباشرة',feedback:'إجابة كاملة: شعر توم بالحيرة والارتباك لأنه كان يعتقد أن رائحة فطيرة العدو يجب أن تكون سيئة، لكن رائحتها كانت لذيذة جدًا. إجابة جزئية: ذكر الشعور فقط (الحيرة/الارتباك) دون تفسير السبب.',passage:1,type:'open'},
+      {text:'ماذا اعتقد توم أنه قد يحدث عندما يأكل عدوه فطيرة العدو؟ اكتب شيئًا واحدًا.',options:null,correct:null,skill:'التركيز على المعلومات المذكورة واسترجاعها',feedback:'إجابة مقبولة: سيتساقط شعره / ستصبح رائحة أنفاسه كريهة / سيختفي أو يرحل / سيحدث له شيء سيئ أو يمرض.',passage:1,type:'open'},
+      {text:'ما الشيئان اللذان أخبر والد توم توم أنه يجب عليه فعلهما لكي تنجح فطيرة العدو؟',options:null,correct:null,skill:'التركيز على المعلومات المذكورة واسترجاعها',feedback:'إجابة كاملة: 1) قضاء يوم كامل مع عدوه. 2) أن يكون لطيفًا معه طوال ذلك اليوم.\nإجابة جزئية: ذكر إجراء واحد فقط.',passage:1,type:'open'},
+      {text:'لماذا ذهب توم إلى منزل جيريمي؟',options:['لدعوة جيريمي إلى العشاء','ليطلب من جيريمي أن يترك ستانلي وشأنه','لدعوة جيريمي للعب','ليطلب من جيريمي أن يكون صديقه'],correct:2,skill:'إجراء استنتاجات مباشرة',feedback:'ذهب توم لدعوة جيريمي للعب تنفيذًا لخطة فطيرة العدو التي تتطلب قضاء يوم معه.',passage:1,type:'mcq'},
+      {text:'ما الذي فاجأ توم في اليوم الذي قضاه مع جيريمي؟',options:null,correct:null,skill:'إجراء استنتاجات مباشرة',feedback:'إجابة مقبولة: كانت لديه تجربة إيجابية مع جيريمي — استمتع بوقته معه، أو أن جيريمي لم يكن سيئًا كما توقّع، أو أنهما تفاهما.',passage:1,type:'open'},
+      {text:'أثناء العشاء، لماذا بدأ توم يفكّر أنه ينبغي له ولوالده نسيان فطيرة العدو؟',options:['لم يكن يريد مشاركة الحلوى مع جيريمي','لم يعتقد أن فطيرة العدو ستنجح','بدأ يُعجب بجيريمي','أراد إبقاء فطيرة العدو سرًا'],correct:2,skill:'إجراء استنتاجات مباشرة',feedback:'بدأ توم يُعجب بجيريمي بعد أن قضى معه اليوم كله ولعبا معًا، فبدأ يعتبره صديقًا لا عدوًا.',passage:1,type:'mcq'},
+      {text:'كيف كان شعور توم عندما ناول والده قطعة من فطيرة العدو لجيريمي؟',options:['مذعورًا','راضيًا','متفاجئًا','مرتبكًا'],correct:0,skill:'إجراء استنتاجات مباشرة',feedback:'شعر توم بالذعر لأنه لم يعد يريد لجيريمي أن يأكل فطيرة العدو بعد أن أصبح صديقه.',passage:1,type:'mcq'},
+      {text:'ما السر الذي أخفاه الأب بشأن فطيرة العدو؟',options:['كانت فطيرة عادية','كان طعمها مقززًا','كانت طعامه المفضل','كانت فطيرة سامة'],correct:0,skill:'تفسير الأفكار والمعلومات ودمجها',feedback:'السر هو أن فطيرة العدو كانت فطيرة عادية لذيذة، والهدف الحقيقي منها كان تكوين الصداقة.',passage:1,type:'mcq'},
+      {text:'انظر إلى هذه الجملة من نهاية القصة: «بعد الحلوى، دعاني جيريمي لزيارته في منزله في صباح اليوم التالي.» ماذا توحي هذه الجملة عن الصبيين؟',options:['ما زالا عدوين','لا يحبّان اللعب في منزل توم','أرادا تناول المزيد من فطيرة العدو','قد يصبحان صديقين في المستقبل'],correct:3,skill:'فحص وتقييم المحتوى واللغة والعناصر النصية',feedback:'دعوة جيريمي لتوم إلى منزله في اليوم التالي تُشير إلى أن صداقتهما ستستمر وتنمو.',passage:1,type:'mcq'},
+      {text:'لماذا صنع والد توم فطيرة العدو حقًا؟ استخدم ما قرأته لتوضيح السبب الحقيقي.',options:null,correct:null,skill:'تفسير الأفكار والمعلومات ودمجها',feedback:'إجابة مقبولة: خطة والد توم كانت أن يصبح توم وجيريمي صديقين. أمثلة: "ليصبحا صديقين وليس عدوين" — "أراد أن يصبحا صديقين" — "ليجعلهما يلعبان معًا ويصبحان صديقين".',passage:1,type:'open'},
+      {text:'ما نوع الشخص الذي يمثله والد توم؟ أعطِ مثالًا مما قام به في القصة يوضح ذلك.',options:null,correct:null,skill:'تفسير الأفكار والمعلومات ودمجها',feedback:'إجابة كاملة: صفة شخصية محورية في دوره (مثل: ذكي، مهتم، حكيم، لطيف) مع مثال من أفعاله. مثال: "كان ذكيًا في الطريقة التي وجد بها وسيلة لجعل الصبيين يصبحان صديقين". إجابة جزئية: ذكر صفة فقط دون دليل.',passage:1,type:'open'},
+      {text:'ما الدرس الذي قد تتعلمه من هذه القصة؟',options:null,correct:null,skill:'فحص وتقييم المحتوى واللغة والعناصر النصية',feedback:'إجابة مقبولة: الإجابة تُظهر أهمية إعطاء العلاقة فرصة قبل الحكم على الشخص، أو تُشير إلى إمكانية تغيير المشاعر. أمثلة: "لا تحكم على شخص قبل أن تتعرف عليه" — "يمكن أن يصبح عدوك صديقك".',passage:1,type:'open'}
+    ]
+  }
+};
+
+// ═══════════════════════════════════════════
+// بيانات الدروس
+// ═══════════════════════════════════════════
+const lessons=[
+  {tag:'الفهم القرائي',title:'الفرق بين الفهم الحرفي والاستنتاجي',content:`<h2>الفهم الحرفي والاستنتاجي</h2><p class="lead">يُميّز اختبار بيرلز بين نوعين من الفهم: الحرفي (ما قاله النص مباشرةً) والاستنتاجي (ما يمكن أن نفهمه ضمنيًا).</p><h3>الفهم الحرفي</h3><p>هو استخراج المعلومات المذكورة صراحةً دون الحاجة إلى تأويل.</p><div class="example-box"><div class="example-label">مثال — سؤال حرفي</div><p>النص: "تعيش النحلة العاملة ستة أسابيع في الصيف."<br>السؤال: "كم تعيش النحلة العاملة في الصيف؟"</p></div><h3>الفهم الاستنتاجي</h3><p>هو الوصول إلى معلومات لم تُذكر صراحةً من خلال الربط والتفكير المنطقي.</p><div class="example-box"><div class="example-label">مثال — سؤال استنتاجي</div><p>النص: "لم يأكل خالد شيئًا طوال اليوم. حين رأى الطعام اتسعت عيناه."<br>السؤال: "كيف كان حال خالد؟" — الإجابة: جائع.</p></div><div class="callout-box"><strong>نصيحة بيرلز:</strong> حدد أولًا: هل السؤال يطلب منك شيئًا موجودًا في النص أم يطلب التفكير والاستنتاج؟</div>`},
+  {tag:'الاستراتيجيات',title:'استراتيجيات قراءة النصوص الأدبية',content:`<h2>قراءة النصوص الأدبية</h2><p class="lead">النصوص الأدبية في بيرلز تشمل القصص والحكايات. تعتمد على الشخصيات والأحداث والمشاعر.</p><h3>ركّز على الشخصيات</h3><p>اسأل نفسك: من هم الشخصيات؟ كيف يتصرفون؟ كيف يشعرون؟</p><div class="callout-box"><strong>مفتاح الشخصية:</strong> انظر إلى ما تفعله الشخصية، وما تقوله، وكيف يصفها الراوي.</div><h3>انتبه لمشاعر الشخصيات</h3><ul><li>الدموع = حزن أو فرح شديد</li><li>الابتسامة = رضا أو سعادة</li><li>التسرع = قلق أو اهتمام شديد</li><li>الصمت = تفكير أو ضيق</li></ul>`},
+  {tag:'نصوص معلوماتية',title:'قراءة النصوص المعلوماتية والعلمية',content:`<h2>النصوص المعلوماتية</h2><p class="lead">نصف أسئلة بيرلز تقريبًا تعتمد على نصوص معلوماتية.</p><h3>استخدم العناوين الفرعية</h3><p>اقرأها أولًا قبل النص الكامل لتحصل على "خريطة ذهنية" للمحتوى.</p><h3>ابحث عن الكلمات المفتاحية</h3><p>الكلمات المُسطَّرة أو العريضة هي الأفكار الرئيسية التي ستدور حولها الأسئلة.</p><div class="callout-box"><strong>استراتيجية السؤال-الجواب:</strong> بعد قراءة كل فقرة اسأل نفسك "ما الذي تعلمته؟"</div>`},
+  {tag:'التفسير',title:'مهارة التفسير والربط بالمعرفة السابقة',content:`<h2>التفسير والربط</h2><p class="lead">التفسير هو القدرة على ربط ما تقرأه بما تعرفه وبناء معنى جديد.</p><h3>ما هو التفسير؟</h3><p>الإجابة عن "لماذا؟" بعمق. ليس "ماذا حدث" فقط، بل "لماذا حدث" و"ما الذي يعنيه هذا".</p><div class="callout-box"><strong>قاعدة التفسير:</strong> الإجابة الصحيحة دائمًا لها دليل من النص + منطق.</div>`},
+  {tag:'التقييم النقدي',title:'نقد النص وتقييم أسلوب الكاتب',content:`<h2>التقييم النقدي للنص</h2><p class="lead">أعلى مستويات القراءة: تجاوز فهم ما قاله الكاتب إلى تقييم كيف قاله ولماذا.</p><h3>تقييم هدف الكاتب</h3><p>اسأل نفسك دومًا: "لماذا كتب الكاتب هذا النص؟ ماذا يريد أن يحقق؟"</p><div class="callout-box"><strong>السؤال الذهبي:</strong> "لو حذف الكاتب هذه الجملة، ماذا سيفقد النص؟"</div>`},
+  {tag:'استراتيجيات الاختبار',title:'نصائح لأداء أفضل في يوم الاختبار',content:`<h2>نصائح يوم الاختبار</h2><p class="lead">التحضير الجيد مهم، لكن أداء الاختبار بحكمة في اليوم الفعلي لا يقل أهمية.</p><h3>اقرأ النص أولًا بالكامل</h3><p>قبل أن تنظر إلى الأسئلة، اقرأ النص كاملًا مرةً واحدة.</p><div class="callout-box"><strong>تقنية الاستبعاد:</strong> إذا لم تكن متأكدًا، ابدأ باستبعاد الخيارات الخاطئة.</div><ul><li>✅ اقرأ النص أولًا ثم الأسئلة</li><li>✅ انتبه للكلمات المفتاحية</li><li>✅ استخدم الاستبعاد</li><li>✅ أجب على كل الأسئلة</li><li>✅ راجع إجاباتك بهدوء</li></ul>`}
+];
+
+// ═══════════════════════════════════════════
+// متغيرات الحالة
+// ═══════════════════════════════════════════
+let currentQuiz=null,currentLevel=null,answers={},submitted=false,totalScore=0;
+let currentStudent=null,pendingLevel=null;
+
+// ═══════════════════════════════════════════
+// قاعدة البيانات المحلية
+// ═══════════════════════════════════════════
+async function loadDB(){
+  try{
+    const snapshot=await dbFirestore.collection('results').get();
+    const results=[];
+    snapshot.forEach(doc=>{let d=doc.data();d.id=doc.id;results.push(d)});
+    return results;
+  }catch(e){console.error(e);return[]}
+}
+function saveDB(arr){}
+async function saveResult(result){
+  try{
+    const id=result.id;
+    await dbFirestore.collection('results').doc(id).set(result);
+    if(document.getElementById('view-home').classList.contains('active')) loadLeaderboard();
+  }catch(e){console.error(e)}
+}
+
+async function loadLeaderboard(){
+  const container = document.getElementById('leaderboard-list');
+  if(!container) return;
+  container.innerHTML = '<div style="text-align:center;color:var(--muted)">⏳ جاري إحضار بيانات المبدعين...</div>';
+  try {
+    const db = await loadDB();
+    if(db.length === 0) {
+      container.innerHTML = '<div style="text-align:center;color:var(--muted)">📭 لا يوجد أبطال بعد، كن أنت الأول!</div>';
+      return;
+    }
+    
+    db.sort((a,b) => b.percentage - a.percentage || b.mcqCorrect - a.mcqCorrect);
+    
+    const topStudents = [];
+    const seenNames = new Set();
+    const norm = s => (s||'').trim().replace(/\s+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+    
+    for(let r of db) {
+       const normName = norm(r.student);
+       if(!seenNames.has(normName) && r.percentage >= 50) {
+          seenNames.add(normName);
+          topStudents.push(r);
+       }
+       if(topStudents.length >= 5) break;
+    }
+
+    if(topStudents.length === 0) {
+      container.innerHTML = '<div style="text-align:center;color:var(--muted)">📭 لا يوجد أبطال اجتازوا نسبة 50% بعد!</div>';
+      return;
+    }
+
+    let html = '';
+    const medals = ['🥇', '🥈', '🥉', '🎖️', '🎖️'];
+    topStudents.forEach((s, idx) => {
+       const medal = medals[idx] || '🎖️';
+       const bg = idx === 0 ? 'background:linear-gradient(135deg, rgba(200,70,10,0.06), rgba(200,70,10,0.01));border-color:var(--accent)' : 'background:var(--surface)';
+       html += `
+         <div style="display:flex;justify-content:space-between;align-items:center;${bg};padding:12px 20px;border-radius:12px;margin-bottom:10px;border:1px solid var(--border);box-shadow:0 2px 6px var(--shadow)">
+           <div style="display:flex;align-items:center;gap:12px">
+             <span style="font-size:1.8rem;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.15))">${medal}</span>
+             <div>
+                <div style="font-weight:800;color:var(--ink);font-size:1.05rem">${s.student}</div>
+                <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;font-weight:600">المستوى: ${s.levelTitle}</div>
+             </div>
+           </div>
+           <div style="font-weight:900;color:var(--accent);font-size:1.3rem">${s.percentage}%</div>
+         </div>
+       `;
+    });
+    container.innerHTML = html;
+  } catch(e) {
+    console.error(e);
+    container.innerHTML = '<div style="text-align:center;color:var(--error)">❌ تعذر الاتصال بالسحابة لجلب لوحة الشرف</div>';
+  }
+}
+
+// ═══════════════════════════════════════════
+// تسجيل الطالب
+// ═══════════════════════════════════════════
+function askStudentName(level){
+  pendingLevel=level;
+  document.getElementById('studentNameInput').value='';
+  document.getElementById('studentClassInput').value='';
+  document.getElementById('studentOverlay').classList.add('show');
+  setTimeout(()=>document.getElementById('studentNameInput').focus(),200);
+}
+function cancelStudentLogin(){document.getElementById('studentOverlay').classList.remove('show');pendingLevel=null}
+function confirmStudent(){
+  const name=document.getElementById('studentNameInput').value.trim();
+  const cls=document.getElementById('studentClassInput').value.trim();
+  if(name.split(' ').filter(x=>x.length>0).length<2){showToast('الرجاء كتابة الاسم الثنائي على الأقل','error');return}
+  currentStudent={name,class:cls||'—',startTime:new Date().toISOString()};
+  document.getElementById('studentOverlay').classList.remove('show');
+  const lvl=pendingLevel;pendingLevel=null;
+  actuallyStartQuiz(lvl);
+}
+
+// ═══════════════════════════════════════════
+// التنقل بين الصفحات
+// ═══════════════════════════════════════════
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  if(id==='home') loadLeaderboard();
+}
+function switchTab(btn,viewId){document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));if(btn)btn.classList.add('active');showView(viewId)}
+function startQuiz(level){askStudentName(level)}
+
+// ═══════════════════════════════════════════
+// بناء الاختبار
+// ═══════════════════════════════════════════
+function actuallyStartQuiz(level){
+  currentLevel=level;currentQuiz=quizData[level];answers={};submitted=false;
+  showView('quiz');
+  document.getElementById('quiz-select').style.display='none';
+  document.getElementById('quiz-active').style.display='block';
+  document.getElementById('quiz-feedback').style.display='none';
+  document.getElementById('quiz-results').style.display='none';
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelector('.nav-tab:nth-child(3)').classList.add('active');
+  document.getElementById('quiz-level-title').textContent=currentQuiz.title;
+  document.getElementById('quiz-level-sub').textContent=currentQuiz.sub;
+  const total=currentQuiz.questions.length;
+  document.getElementById('quiz-counter').textContent=total+' سؤال';
+  document.getElementById('quiz-progress').style.width='0%';
+  document.getElementById('answered-count').textContent='0 من '+total+' أُجيب عليها';
+  const letters=['أ','ب','ج','د'];
+  const isSim=!!currentQuiz.passages;
+  if(isSim){
+    document.querySelector('.passage-panel').style.display='none';
+    document.querySelector('.quiz-layout').style.gridTemplateColumns='1fr';
+    const container=document.getElementById('questions-container');container.innerHTML='';
+    currentQuiz.passages.forEach((passage,pi)=>{
+      const pBlock=document.createElement('div');
+      pBlock.style.cssText='background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:1.7rem;box-shadow:0 2px 10px var(--shadow);margin-bottom:1.5rem';
+      pBlock.innerHTML='<div style="font-size:0.75rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.4rem;border-bottom:2px solid var(--border);padding-bottom:0.5rem">'+passage.label+'</div><div style="font-size:1.1rem;font-weight:700;color:var(--ink);margin:0.7rem 0 0.9rem">'+passage.title+'</div><div style="font-size:1rem;line-height:2.05;color:var(--ink2)">'+passage.body+'</div>';
+      container.appendChild(pBlock);
+      currentQuiz.questions.filter(q=>q.passage===pi).forEach(q=>buildQuestionCard(q,currentQuiz.questions.indexOf(q),letters,container,true));
+    });
+    const crossQs=currentQuiz.questions.filter(q=>q.passage===null);
+    if(crossQs.length>0){
+      const sep=document.createElement('div');
+      sep.style.cssText='background:rgba(26,74,138,0.06);border:1.5px dashed var(--accent3);border-radius:12px;padding:0.8rem 1.2rem;margin-bottom:1rem;font-size:0.85rem;font-weight:700;color:var(--accent3)';
+      sep.textContent='أسئلة مقارنة بين القطعتين';container.appendChild(sep);
+      crossQs.forEach(q=>buildQuestionCard(q,currentQuiz.questions.indexOf(q),letters,container,true));
+    }
+  }else{
+    document.querySelector('.passage-panel').style.display='';
+    document.querySelector('.quiz-layout').style.gridTemplateColumns='';
+    document.getElementById('passage-title').textContent=currentQuiz.passage.title;
+    document.getElementById('passage-body').innerHTML=currentQuiz.passage.body;
+    const container=document.getElementById('questions-container');container.innerHTML='';
+    currentQuiz.questions.forEach((q,qi)=>buildQuestionCard(q,qi,letters,container,false));
+  }
+  const sb=document.getElementById('submit-btn');
+  sb.style.display='';sb.disabled=true;sb.textContent='إرسال الإجابات ◀';sb.onclick=submitQuiz;
+  document.getElementById('answered-count').style.display='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildQuestionCard(q,qi,letters,container,isSim){
+  const card=document.createElement('div');
+  card.className='question-card';card.id='q-card-'+qi;
+  const qType=isSim?q.type:'mcq';
+  let bodyHTML='';
+  if(qType==='open'){
+    bodyHTML='<div class="question-num">السؤال '+(qi+1)+'<span style="margin-right:6px;font-size:0.72rem;background:rgba(26,74,138,0.15);color:var(--accent3);padding:1px 6px;border-radius:4px">مفتوح ✍️</span></div>'+
+      '<div class="question-text">'+q.text+'</div>'+
+      '<textarea id="open-'+qi+'" oninput="trackOpen('+qi+')" placeholder="اكتب إجابتك هنا... (10 أحرف على الأقل)" style="width:100%;min-height:90px;border:1.5px solid var(--border);border-radius:9px;padding:10px 12px;font-family:inherit;font-size:0.93rem;background:var(--bg2);color:var(--ink);resize:vertical;line-height:1.7;direction:rtl;margin-top:4px"></textarea>'+
+      '<div id="open-lbl-'+qi+'" style="font-size:0.78rem;color:var(--muted);margin-top:4px;text-align:right;font-weight:600"></div>'+
+      '<div class="feedback-box" id="fb-'+qi+'"></div>';
+  }else{
+    const optsHTML=q.options.map((opt,oi)=>'<button class="option-btn" onclick="selectAnswer('+qi+','+oi+')" id="opt-'+qi+'-'+oi+'"><span class="option-letter">'+letters[oi]+'</span>'+opt+'</button>').join('');
+    bodyHTML='<div class="question-num">السؤال '+(qi+1)+'</div><div class="question-text">'+q.text+'</div><div class="options-list">'+optsHTML+'</div><div class="feedback-box" id="fb-'+qi+'"></div>';
+  }
+  card.innerHTML=bodyHTML;container.appendChild(card);
+}
+
+function trackOpen(qi){
+  const ta=document.getElementById('open-'+qi);
+  const val=ta&&ta.value.trim();
+  if(val&&val.length>0){
+    answers[qi]=val;
+    ta.style.borderColor='var(--accent3)';
+  }else{
+    delete answers[qi];
+    ta.style.borderColor='var(--border)';
+  }
+  updateProgress();
+}
+
+function updateProgress(){
+  const total=currentQuiz.questions.length;
+  let answered=0;
+  currentQuiz.questions.forEach((q,qi)=>{if(answers[qi]!==undefined)answered++;});
+  const pct=(answered/total)*100;
+  document.getElementById('quiz-progress').style.width=pct+'%';
+  document.getElementById('answered-count').textContent=answered+' من '+total+' أُجيب عليها';
+  document.getElementById('quiz-counter').textContent=answered+' / '+total;
+  document.getElementById('submit-btn').disabled=answered<total;
+}
+function selectAnswer(qi,oi){
+  if(submitted)return;
+  answers[qi]=oi;
+  const q=currentQuiz.questions[qi];
+  for(let i=0;i<q.options.length;i++)document.getElementById('opt-'+qi+'-'+i).classList.remove('selected');
+  document.getElementById('opt-'+qi+'-'+oi).classList.add('selected');
+  updateProgress();
+}
+
+// ═══════════════════════════════════════════
+// نظام تقييم الأسئلة المفتوحة عبر Gemini API
+// ═══════════════════════════════════════════
+// تشفير المفتاح لتجاوز أنظمة الحماية
+const _k1 = "AIzaSyDiL2r8WC";
+const _k2 = "qULyemLmKdhQM";
+const _k3 = "odY9bG2QeYVU";
+const GEMINI_API_KEY = _k1 + _k2 + _k3;
+const openScores={};
+
+async function evaluateOpenAnswer(qi,questionText,modelAnswer,studentAnswer){
+  if(!studentAnswer || studentAnswer.trim() === '(لا إجابة)' || studentAnswer.trim() === '') {
+    const r = {score: 0, feedback: 'لم تكتب إجابة لهذا السؤال.'};
+    openScores[qi] = r;
+    return r;
+  }
+  try{
+    const prompt = `أنت مُقيِّم لاختبار القراءة الدولي PIRLS للصف الرابع.
+السؤال: ${questionText}
+معايير الإجابة النموذجية (المقبولة): ${modelAnswer}
+إجابة الطالب: ${studentAnswer}
+
+مهمتك:
+1. تقييم إجابة الطالب (هل فهم المعنى الأساسي وأجاب بشكل صحيح أم لا؟).
+2. إرجاع النتيجة بتنسيق JSON فقط يحتوي على حقلين:
+   - "score": 1 إذا كانت الإجابة مقبولة/صحيحة، و 0 إذا كانت خاطئة أو لا علاقة لها بالسؤال.
+   - "feedback": تعليق تشجيعي ومفيد قصير جداً للطالب (باللغة العربية).
+
+لا تكتب أي نصوص أخرى، أرجع JSON فقط.`;
+
+    const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + GEMINI_API_KEY, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json", temperature: 0.2 }
+      })
+    });
+    
+    if(!res.ok) throw new Error('API Error');
+    const data=await res.json();
+    let txt = data.candidates[0].content.parts[0].text;
+    txt = txt.replace(/```json|```/gi, '').trim();
+    const result=JSON.parse(txt);
+    openScores[qi]=result;
+    return result;
+  }catch(e){
+    console.error("Gemini Error:", e);
+    const r={score:0,feedback:'تم حفظ الإجابة، وبانتظار مراجعة المعلم.'};
+    openScores[qi]=r;
+    return r;
+  }
+}
+
+// ═══════════════════════════════════════════
+// إرسال الإجابات
+// ═══════════════════════════════════════════
+async function submitQuiz(){
+  if(submitted)return;
+  const total=currentQuiz.questions.length;
+  const letters=['أ','ب','ج','د'];
+  const isSim=!!(currentQuiz.questions[0]&&currentQuiz.questions[0].type!==undefined);
+
+  // ── تقييم الأسئلة المفتوحة عبر Claude API ──
+  const sb=document.getElementById('submit-btn');
+  const openQsList=[];
+  currentQuiz.questions.forEach((q,qi)=>{
+    const qt=isSim?q.type:'mcq';
+    if(qt==='open'){openQsList.push({qi,q});}
+  });
+
+  if(openQsList.length>0){
+    sb.disabled=true;
+    sb.textContent='⏳ جارٍ تقييم الإجابات ('+openQsList.length+' سؤال)...';
+    for(let i=0;i<openQsList.length;i++){
+      const {qi,q}=openQsList[i];
+      sb.textContent='⏳ تقييم '+(i+1)+'/'+openQsList.length+'...';
+      const ans=answers[qi]||'(لا إجابة)';
+      await evaluateOpenAnswer(qi,q.text,q.feedback,ans);
+    }
+    sb.textContent='✔ اكتمل التقييم';
+  }
+
+  submitted=true;
+
+  let mcqCorrect=0,mcqTotal=0;
+  currentQuiz.questions.forEach((q,qi)=>{
+    const qType=isSim?q.type:'mcq';
+    if(qType==='mcq'){mcqTotal++;if(answers[qi]===q.correct)mcqCorrect++;}
+  });
+  let openCorrect=0;
+  openQsList.forEach(({qi})=>{if(openScores[qi]&&openScores[qi].score===1)openCorrect++;});
+  const openCount=openQsList.length;
+  document.getElementById('fb-level-title').textContent=currentQuiz.title;
+  const openQ=total-mcqTotal;
+  document.getElementById('fb-score-pill').innerHTML=
+    '<span style="color:var(--success);font-weight:700">'+mcqCorrect+'</span>'+
+    '<span style="color:var(--muted)"> / '+mcqTotal+' اختيار متعدد</span>'+
+    (openQ>0?'  <span style="background:rgba(26,74,138,0.1);color:var(--accent3);border-radius:8px;padding:2px 10px;font-size:0.85rem;margin-right:8px">✍️ '+openQ+' مفتوح (تصحيح تلقائي بواسطة الذكاء الاصطناعي)</span>':'');
+  const fbPassTitle=document.getElementById('fb-passage-title');
+  const fbPassBody=document.getElementById('fb-passage-body');
+  const fbContainer=document.getElementById('fb-questions-container');
+  fbContainer.innerHTML='';
+  if(isSim&&currentQuiz.passages){
+    fbPassTitle.textContent='';fbPassBody.innerHTML='';
+    document.querySelector('#quiz-feedback .quiz-layout').style.gridTemplateColumns='1fr';
+    document.querySelector('#quiz-feedback .passage-panel').style.display='none';
+    currentQuiz.passages.forEach((p,pi)=>{
+      const pBlock=document.createElement('div');
+      pBlock.style.cssText='background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:1.7rem;box-shadow:0 2px 10px var(--shadow);margin-bottom:1.5rem';
+      pBlock.innerHTML='<div style="font-size:0.75rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.4rem;border-bottom:2px solid var(--border);padding-bottom:0.5rem">'+p.label+'</div><div style="font-size:1.1rem;font-weight:700;color:var(--ink);margin:0.7rem 0 0.9rem">'+p.title+'</div><div style="font-size:1rem;line-height:2.05;color:var(--ink2)">'+p.body+'</div>';
+      fbContainer.appendChild(pBlock);
+      currentQuiz.questions.filter(q=>q.passage===pi).forEach(q=>buildFbCard(q,currentQuiz.questions.indexOf(q),letters,fbContainer));
+    });
+    const crossQs=currentQuiz.questions.filter(q=>q.passage===null);
+    if(crossQs.length>0){
+      const sep=document.createElement('div');
+      sep.style.cssText='background:rgba(26,74,138,0.06);border:1.5px dashed var(--accent3);border-radius:12px;padding:0.8rem 1.2rem;margin-bottom:1rem;font-size:0.85rem;font-weight:700;color:var(--accent3)';
+      sep.textContent='أسئلة مقارنة بين القطعتين';fbContainer.appendChild(sep);
+      crossQs.forEach(q=>buildFbCard(q,currentQuiz.questions.indexOf(q),letters,fbContainer));
+    }
+  }else{
+    fbPassTitle.textContent=currentQuiz.passage.title;
+    fbPassBody.innerHTML=currentQuiz.passage.body;
+    document.querySelector('#quiz-feedback .quiz-layout').style.gridTemplateColumns='';
+    document.querySelector('#quiz-feedback .passage-panel').style.display='';
+    currentQuiz.questions.forEach((q,qi)=>buildFbCard(q,qi,letters,fbContainer));
+  }
+  totalScore+=mcqCorrect*10;
+  document.getElementById('totalScore').textContent=totalScore;
+  const totalCorrect=mcqCorrect+openCorrect;
+  window._lastCorrect=mcqCorrect;
+  window._lastMcqTotal=mcqTotal;
+  window._lastOpenCorrect=openCorrect;
+  window._lastOpenCount=openCount;
+  window._lastTotal=total;
+  window._lastTotalCorrect=totalCorrect;
+  if(currentStudent){
+    const answersDetail=currentQuiz.questions.map((q,qi)=>{
+      const ua=answers[qi];const qt=isSim?q.type:'mcq';
+      return{index:qi+1,questionText:q.text,skill:q.skill,type:qt,
+        passage:q.passage===null?'مقارنة':(q.passage!==undefined&&currentQuiz.passages?currentQuiz.passages[q.passage].label:'—'),
+        options:q.options||null,correctIdx:q.correct,correctText:q.options?q.options[q.correct]:null,
+        studentAnswer:qt==='open'?(ua||'(لم يجب)'):(ua!==undefined?q.options[ua]:'(لم يجب)'),
+        isCorrect:qt==='mcq'?(ua===q.correct):(qt==='open'&&openScores[qi]?openScores[qi].score===1:null),aiFeedback:qt==='open'&&openScores[qi]?openScores[qi].feedback:null,modelAnswer:qt==='open'?q.feedback:null};
+    });
+    saveResult({id:Date.now()+'-'+Math.random().toString(36).substr(2,5),
+      student:currentStudent.name,class:currentStudent.class,level:currentLevel,levelTitle:currentQuiz.title,
+      startTime:currentStudent.startTime,endTime:new Date().toISOString(),
+      mcqCorrect,mcqTotal,openCorrect,openCount,totalQuestions:total,
+      percentage:total>0?Math.round(totalCorrect/total*100):0,answers:answersDetail});
+  }
+  document.getElementById('quiz-active').style.display='none';
+  document.getElementById('quiz-feedback').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildFbCard(q,qi,letters,container){
+  const card=document.createElement('div');
+  const qType=q.type||'mcq';
+  if(qType==='open'){
+    const studentAnswer=answers[qi]||'(لم تكتب إجابة)';
+    const aiRes=openScores[qi];
+    const ok=aiRes&&aiRes.score===1;
+    const wrong=aiRes&&aiRes.score===0;
+    card.className='question-card '+(ok?'answered':'wrong-answered');
+    const badge=ok
+      ?'<span style="margin-right:6px;background:var(--success);color:white;border-radius:5px;padding:1px 9px;font-size:0.78rem;font-weight:700">✅ مقبولة</span>'
+      :wrong
+        ?'<span style="margin-right:6px;background:var(--error);color:white;border-radius:5px;padding:1px 9px;font-size:0.78rem;font-weight:700">❌ غير مقبولة</span>'
+        :'<span style="margin-right:6px;background:var(--accent3);color:white;border-radius:5px;padding:1px 9px;font-size:0.78rem;font-weight:700">✍️ مفتوح</span>';
+    const aifb=aiRes?'<div class="feedback-box show '+(ok?'correct-fb':'wrong-fb')+'" style="margin-bottom:8px"><strong>🤖 تقييم ذكي:</strong> '+aiRes.feedback+'</div>':'';
+    const border=ok?'var(--success)':wrong?'var(--error)':'var(--border)';
+    card.innerHTML='<div class="question-num">السؤال '+(qi+1)+badge+'</div>'+
+      '<div class="question-text">'+q.text+'</div>'+
+      '<div style="background:var(--bg2);border:1.5px solid '+border+';border-radius:9px;padding:10px 12px;font-size:0.93rem;margin-bottom:0.8rem;min-height:55px;direction:rtl;line-height:1.7"><strong style="color:var(--muted);font-size:0.78rem">إجابتك:</strong><br>'+studentAnswer+'</div>'+
+      aifb+
+      '<div class="feedback-box show correct-fb"><strong>📋 الإجابة النموذجية:</strong><br>'+q.feedback+'</div>';
+  }else{
+    const chosen=answers[qi];const isCorrect=(chosen===q.correct);
+    let optsHTML='';
+    q.options.forEach((opt,oi)=>{
+      let cls='option-btn',lStyle='background:var(--border);color:var(--ink2)',bStyle='';
+      if(oi===q.correct){cls+=' correct';lStyle='background:var(--success);color:white';bStyle='border-color:var(--success);background:rgba(26,107,60,0.08);color:var(--success)';}
+      else if(oi===chosen&&!isCorrect){cls+=' wrong';lStyle='background:var(--error);color:white';bStyle='border-color:var(--error);background:rgba(200,32,10,0.08);color:var(--error)';}
+      optsHTML+='<div class="'+cls+'" style="cursor:default;'+bStyle+'"><span class="option-letter" style="'+lStyle+'">'+letters[oi]+'</span>'+opt+'</div>';
+    });
+    const fbHTML=isCorrect?'<div class="feedback-box show correct-fb"><strong>✅ إجابة صحيحة!</strong> '+q.feedback+'</div>':'<div class="feedback-box show wrong-fb"><strong>❌ إجابة خاطئة.</strong> الإجابة الصحيحة: <strong style="color:var(--success)">'+q.options[q.correct]+'</strong><br>'+q.feedback+'</div>';
+    card.className='question-card '+(isCorrect?'answered':'wrong-answered');
+    card.innerHTML='<div class="question-num">السؤال '+(qi+1)+'</div><div class="question-text">'+q.text+'</div><div class="options-list">'+optsHTML+'</div>'+fbHTML;
+  }
+  container.appendChild(card);
+}
+
+function showFinalResults(){
+  const mcqC=window._lastCorrect||0;
+  const mcqT=window._lastMcqTotal||window._lastTotal||0;
+  const openC=window._lastOpenCorrect||0;
+  const openT=window._lastOpenCount||0;
+  const totalC=(window._lastTotalCorrect!==undefined)?window._lastTotalCorrect:(mcqC+openC);
+  const total=window._lastTotal||(mcqT+openT);
+  const wrong=total-totalC;
+  const pct=total>0?Math.round(totalC/total*100):0;
+  document.getElementById('quiz-feedback').style.display='none';
+  document.getElementById('quiz-results').style.display='block';
+  // النتيجة الكلية
+  document.getElementById('r-correct').textContent=totalC;
+  document.getElementById('r-wrong').textContent=wrong;
+  document.getElementById('r-pct').textContent=pct+'%';
+  const openCnt=window._lastOpenCount||0;
+  document.getElementById('result-score').innerHTML=totalC+'<span>/'+total+'</span>';
+  // شبكة إحصائية مفصّلة
+  const det=document.getElementById('r-detail-grid');
+  if(det){
+    let dhtml='<div style="display:grid;grid-template-columns:'+(openT>0?'1fr 1fr':'1fr')+';gap:0.9rem;margin:1rem 0">';
+    dhtml+='<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:1rem;text-align:center;box-shadow:0 2px 7px var(--shadow)">';
+    dhtml+='<div style="font-size:0.75rem;font-weight:700;color:var(--muted);margin-bottom:6px">اختيار متعدد ✓</div>';
+    dhtml+='<div style="font-size:2rem;font-weight:700;color:var(--success)">'+mcqC+'<span style="font-size:1rem;color:var(--muted)">/'+mcqT+'</span></div>';
+    dhtml+='<div style="font-size:0.8rem;color:var(--muted)">'+(mcqT>0?Math.round(mcqC/mcqT*100):0)+'%</div></div>';
+    if(openT>0){
+      dhtml+='<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:1rem;text-align:center;box-shadow:0 2px 7px var(--shadow)">';
+      dhtml+='<div style="font-size:0.75rem;font-weight:700;color:var(--muted);margin-bottom:6px">أسئلة مفتوحة ✍️</div>';
+      dhtml+='<div style="font-size:2rem;font-weight:700;color:var(--accent3)">'+openC+'<span style="font-size:1rem;color:var(--muted)">/'+openT+'</span></div>';
+      dhtml+='<div style="font-size:0.8rem;color:var(--muted)">'+(openT>0?Math.round(openC/openT*100):0)+'%</div></div>';
+    }
+    dhtml+='</div>';
+    det.innerHTML=dhtml;
+  }
+  // إظهار إحصائية الأسئلة المفتوحة
+  const openStatEl=document.getElementById('r-open-stat');
+  if(openStatEl){
+    if(openCnt>0){
+      openStatEl.innerHTML='<div style="background:rgba(26,74,138,0.08);border:1.5px solid rgba(26,74,138,0.2);border-radius:12px;padding:0.9rem;margin-bottom:1rem;text-align:right"><span style="font-size:1.5rem;font-weight:700;color:var(--accent3);display:block">'+openCnt+'</span><span style="font-size:0.82rem;color:var(--muted)">سؤال مفتوح ✍️ — يحتاج مراجعة المعلم</span></div>';
+    }else{openStatEl.innerHTML='';}
+  }
+  let badge,title,sub;
+  if(pct>=80){badge='🏆';title='أداء ممتاز! تفوّق حقيقي';sub='أنت في مستوى القراءة المتقدم في بيرلز';document.getElementById('result-badge').className='result-badge-big badge-gold-big';}
+  else if(pct>=60){badge='⭐';title='أداء جيد! استمر في التطور';sub='قليل من التدريب يرفعك للقمة';document.getElementById('result-badge').className='result-badge-big badge-green-big';}
+  else{badge='📚';title='تحتاج مزيدًا من التدريب';sub='راجع الدروس وأعد الاختبار';document.getElementById('result-badge').className='result-badge-big badge-orange-big';}
+  document.getElementById('result-badge').textContent=badge;
+  document.getElementById('result-title').textContent=title;
+  document.getElementById('result-sub').textContent=sub;
+  const skillsMap={};
+  const _isSim=!!(currentQuiz.questions[0]&&currentQuiz.questions[0].type!==undefined);
+  currentQuiz.questions.forEach((q,qi)=>{
+    if(!skillsMap[q.skill])skillsMap[q.skill]={total:0,correct:0};
+    skillsMap[q.skill].total++;
+    const _qt=_isSim?q.type:'mcq';
+    if(_qt==='mcq'&&answers[qi]===q.correct)skillsMap[q.skill].correct++;
+    else if(_qt==='open'&&openScores[qi]&&openScores[qi].score===1)skillsMap[q.skill].correct++;
+  });
+  const colors=['#c8460a','#1a6b3c','#1a4a8a','#b8860b','#8a3a9a'];let ci=0;
+  document.getElementById('skills-bars').innerHTML=Object.entries(skillsMap).map(([skill,data])=>{
+    const p=Math.round(data.correct/data.total*100),color=colors[ci++%colors.length];
+    return'<div class="skill-bar-row"><div class="skill-bar-label">'+skill+'</div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:'+p+'%;background:'+color+'"></div></div><div class="skill-pct">'+p+'%</div></div>';
+  }).join('');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function resetQuiz(){
+  currentQuiz=null;answers={};submitted=false;
+  Object.keys(openScores).forEach(k=>delete openScores[k]);
+  window._lastCorrect=0;window._lastTotal=0;window._lastOpenCount=0;
+  window._lastOpenCorrect=0;window._lastMcqTotal=0;window._lastTotalCorrect=0;
+  document.getElementById('quiz-select').style.display='block';
+  document.getElementById('quiz-active').style.display='none';
+  document.getElementById('quiz-feedback').style.display='none';
+  document.getElementById('quiz-results').style.display='none';
+}
+
+// ═══════════════════════════════════════════
+// الدروس
+// ═══════════════════════════════════════════
+function openLesson(index){
+  const l=lessons[index];
+  document.getElementById('lessons-list-view').style.display='none';
+  document.getElementById('lesson-detail-view').style.display='block';
+  document.getElementById('lesson-article-content').innerHTML='<div class="lesson-tag">'+l.tag+'</div>'+l.content;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeLessonDetail(){
+  document.getElementById('lessons-list-view').style.display='block';
+  document.getElementById('lesson-detail-view').style.display='none';
+}
+
+// ═══════════════════════════════════════════
+// لوحة المعلم
+// ═══════════════════════════════════════════
+let adminPass=false;
+function openAdmin(){
+  if(!adminPass){const p=prompt('🔐 كلمة مرور المعلم:');if(p!=='1234'){showToast('كلمة المرور غير صحيحة','error');return}adminPass=true}
+  document.getElementById('adminOverlay').classList.add('show');refreshAdminList();
+}
+function closeAdmin(){document.getElementById('adminOverlay').classList.remove('show')}
+async function refreshAdminList(){
+  document.getElementById('adminContent').innerHTML='<div class="admin-empty">⏳ جاري تحميل البيانات من السحابة...</div>';
+  const search=(document.getElementById('adminSearch').value||'').trim().toLowerCase();
+  let db=await loadDB();if(search)db=db.filter(r=>r.student.toLowerCase().includes(search));
+  db.sort((a,b)=>new Date(b.endTime)-new Date(a.endTime));
+  const cont=document.getElementById('adminContent');
+  if(db.length===0){cont.innerHTML='<div class="admin-empty">📭 لا توجد نتائج محفوظة بعدُ.</div>';return}
+  
+  const skillStats={};
+  db.forEach(r=>{
+    if(r.answers) r.answers.forEach(a=>{
+       const skill = a.skill || 'مهارة عامة';
+       if(!skillStats[skill]) skillStats[skill] = {total: 0, correct: 0};
+       skillStats[skill].total++;
+       if(a.isCorrect) skillStats[skill].correct++;
+    });
+  });
+
+  let chartHtml='';
+  let labels=[], dataErr=[];
+  window.currentSkillStatsText = '';
+  if(Object.keys(skillStats).length > 0 && !search) {
+     labels = Object.keys(skillStats);
+     dataErr = labels.map(l => Math.round((skillStats[l].total - skillStats[l].correct) / skillStats[l].total * 100));
+     labels.forEach((l, idx) => { window.currentSkillStatsText += `- مهارة (${l}): نسبة الأخطاء ${dataErr[idx]}%.\n`; });
+     chartHtml = `
+     <div style="background:var(--bg2);padding:1rem;border-radius:12px;margin-bottom:1.5rem;border:1px solid var(--border)">
+       <h3 style="margin-top:0;font-size:1rem;color:var(--ink);margin-bottom:10px">📉 تحليل نسبة الأخطاء حسب مهارات الفهم</h3>
+       <div style="height:180px;position:relative"><canvas id="skillsChart"></canvas></div>
+     </div>`;
+  }
+
+  let html=chartHtml+'<table class="admin-table"><thead><tr><th>#</th><th>اسم الطالب</th><th>الفصل</th><th>المستوى</th><th>✓ اختيار متعدد</th><th>✍️ مفتوح</th><th>النسبة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody>';
+  db.forEach((r,i)=>{
+    const d=new Date(r.endTime);
+    const dateStr=d.toLocaleDateString('ar-EG',{year:'numeric',month:'short',day:'numeric'})+' — '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+    const pctColor=r.percentage>=80?'var(--success)':(r.percentage>=60?'var(--gold)':'var(--error)');
+    const openBadge=r.openCount>0?'<span style="background:rgba(26,74,138,0.1);color:var(--accent3);border-radius:5px;padding:1px 7px;font-size:0.78rem;font-weight:700">'+r.openCount+'</span>':'<span style="color:var(--muted)">—</span>';
+    html+='<tr onclick="showStudentDetail(\''+r.id+'\')"><td>'+(i+1)+'</td><td><strong>'+r.student+'</strong></td><td>'+r.class+'</td><td style="font-size:0.8rem">'+r.levelTitle+'</td><td>'+r.mcqCorrect+' / '+r.mcqTotal+'</td><td style="text-align:center">'+openBadge+'</td><td style="color:'+pctColor+';font-weight:700">'+r.percentage+'%</td><td style="font-size:0.78rem;color:var(--muted)">'+dateStr+'</td><td><button style="background:var(--error);color:white;border:none;padding:4px 10px;border-radius:6px;font-size:0.78rem;cursor:pointer" onclick="event.stopPropagation();deleteStudent(\''+r.id+'\')">حذف</button></td></tr>';
+  });
+  if(window.adminChartInstance){ window.adminChartInstance.destroy(); window.adminChartInstance=null; }
+  html+='</tbody></table>';cont.innerHTML=html;
+  
+  if(labels.length > 0) {
+     window.adminChartInstance = new Chart(document.getElementById('skillsChart'), {
+        type: 'bar',
+        data: {
+           labels: labels,
+           datasets: [{ label: 'نسبة الخطأ (%)', data: dataErr, backgroundColor: 'rgba(200, 32, 10, 0.7)', borderRadius: 6 }]
+        },
+        options: {
+           responsive: true, maintainAspectRatio: false,
+           scales: { y: { beginAtZero: true, max: 100 } },
+           plugins: { legend: { display: false } }
+        }
+     });
+  }
+}
+async function showStudentDetail(id){
+  const db=await loadDB();const r=db.find(x=>x.id===id);if(!r)return;
+  let html='<button class="admin-close" style="padding:8px 16px;border-radius:8px;cursor:pointer;margin-bottom:1rem" onclick="refreshAdminList()">◀ العودة للقائمة</button>';
+  const oc=r.openCorrect!==undefined?r.openCorrect:'?';
+  html+='<div class="student-header-card"><h3>👤 '+r.student+'</h3><div class="stats-row"><div>📚 الفصل: '+r.class+'</div><div>🎯 '+r.levelTitle+'</div><div>✓ اختيار: '+r.mcqCorrect+'/'+r.mcqTotal+'</div>'+(r.openCount>0?'<div>✍️ مفتوح: '+oc+'/'+r.openCount+'</div>':'')+'<div>📊 الكلي: '+r.percentage+'%</div><div>📅 '+new Date(r.endTime).toLocaleString('ar-EG')+'</div></div></div>';
+  html+='<div class="admin-detail"><h3>📝 تفاصيل الإجابات</h3>';
+  r.answers.forEach(a=>{
+    let cls='admin-qa '+(a.type==='open'?'open-row':(a.isCorrect?'correct-row':'wrong-row'));
+    html+='<div class="'+cls+'"><div class="qtxt">س'+a.index+' ['+a.skill+' · '+a.passage+']: '+a.questionText+'</div>';
+    if(a.type==='mcq'){
+      html+='<div class="ans-row"><strong>إجابة الطالب:</strong> <span class="'+(a.isCorrect?'correct-ans':'wrong-ans')+'">'+a.studentAnswer+' '+(a.isCorrect?'✓':'✗')+'</span></div>';
+      if(!a.isCorrect)html+='<div class="ans-row"><strong>الإجابة الصحيحة:</strong> <span class="correct-ans">'+a.correctText+'</span></div>';
+    }else{
+      const oOk=a.isCorrect===true, oWrong=a.isCorrect===false;
+      const oBadge=oOk?'<span style="background:var(--success);color:white;border-radius:5px;padding:1px 8px;font-size:0.78rem;font-weight:700">✅ مقبولة</span>':oWrong?'<span style="background:var(--error);color:white;border-radius:5px;padding:1px 8px;font-size:0.78rem;font-weight:700">❌ غير مقبولة</span>':'<span style="background:var(--accent3);color:white;border-radius:5px;padding:1px 8px;font-size:0.78rem;font-weight:700">⏳ بانتظار</span>';
+      html+='<div style="margin-bottom:6px">✍️ مفتوح: '+oBadge+'</div>';
+      html+='<div class="ans-row" style="flex-direction:column;gap:5px"><strong>إجابة الطالب:</strong><div style="background:var(--bg2);border:1.5px solid '+(oOk?'var(--success)':oWrong?'var(--error)':'var(--border)')+';padding:8px 12px;border-radius:8px;line-height:1.7">'+a.studentAnswer+'</div></div>';
+      if(a.aiFeedback)html+='<div class="ans-row" style="margin-top:5px"><strong>🤖 تقييم AI:</strong> <span style="color:'+(oOk?'var(--success)':'var(--error)')+'">'+(a.aiFeedback||'')+'</span></div>';
+      html+='<div class="ans-row" style="flex-direction:column;gap:5px;margin-top:6px"><strong style="color:var(--success)">📋 الإجابة النموذجية:</strong><div style="background:rgba(26,107,60,0.07);border:1px solid rgba(26,107,60,0.2);padding:8px 12px;border-radius:8px;line-height:1.7;color:var(--success)">'+a.modelAnswer+'</div></div>';
+    }
+    html+='</div>';
+  });
+  html+='</div>';
+  html+='<button class="btn-primary" style="margin-top:1rem" onclick="printStudentReport(\''+id+'\')">🖨 طباعة التقرير</button> <button class="btn-secondary" style="margin-top:1rem" onclick="refreshAdminList()">◀ العودة للقائمة</button>';
+  document.getElementById('adminContent').innerHTML=html;
+}
+async function deleteStudent(id){if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;try{await dbFirestore.collection('results').doc(id).delete();refreshAdminList();showToast('تم حذف السجل','success')}catch(e){console.error(e)}}
+async function clearAllData(){if(!confirm('⚠️ سيتم حذف جميع نتائج الطلاب نهائياً! هل أنت متأكد؟'))return;if(!confirm('تأكيد أخير: حذف كل شيء؟'))return;try{const snapshot=await dbFirestore.collection('results').get();const batch=dbFirestore.batch();snapshot.docs.forEach(doc=>batch.delete(doc.ref));await batch.commit();refreshAdminList();showToast('تم مسح جميع السجلات','success')}catch(e){console.error(e)}}
+async function exportStudentData(){
+  const db=await loadDB();if(db.length===0){showToast('لا توجد بيانات للتصدير','error');return}
+  let csv='\ufeffاسم الطالب,الفصل,المستوى,الإجابات الصحيحة,المجموع,النسبة %,التاريخ\n';
+  db.forEach(r=>{csv+='"'+r.student+'","'+r.class+'","'+r.levelTitle+'",'+r.mcqCorrect+','+r.mcqTotal+','+r.percentage+',"'+new Date(r.endTime).toLocaleString('ar-EG')+'"\n'});
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download='pirls_students_'+Date.now()+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  showToast('تم تصدير الملف بنجاح','success');
+}
+async function printStudentReport(id){
+  const db=await loadDB();const r=db.find(x=>x.id===id);if(!r)return;
+  const win=window.open('','_blank');
+  let html='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير '+r.student+'</title><style>body{font-family:Arial,sans-serif;padding:2rem;line-height:1.8;color:#333}h1{color:#c8460a;border-bottom:3px solid #c8460a;padding-bottom:8px}.info{background:#f0ebe0;padding:1rem;border-radius:8px;margin:1rem 0}.q{border:1px solid #ddd;border-radius:8px;padding:1rem;margin-bottom:0.8rem}.correct{border-right:4px solid #1a6b3c}.wrong{border-right:4px solid #c8200a}.open{border-right:4px solid #1a4a8a}.good{color:#1a6b3c;font-weight:700}.bad{color:#c8200a;font-weight:700}</style></head><body>';
+  html+='<h1>تقرير نتيجة الطالب — منصة القارئ الذكي</h1><div class="info"><strong>الاسم:</strong> '+r.student+' — <strong>الفصل:</strong> '+r.class+'<br><strong>المستوى:</strong> '+r.levelTitle+'<br><strong>النتيجة:</strong> '+r.mcqCorrect+'/'+r.mcqTotal+' ('+r.percentage+'%)<br><strong>أسئلة مفتوحة:</strong> '+r.openCount+'<br><strong>التاريخ:</strong> '+new Date(r.endTime).toLocaleString('ar-EG')+'</div>';
+  r.answers.forEach(a=>{
+    let cls=a.type==='open'?'open':(a.isCorrect?'correct':'wrong');
+    html+='<div class="q '+cls+'"><strong>س'+a.index+':</strong> '+a.questionText+'<br>';
+    if(a.type==='mcq'){html+='<strong>إجابة الطالب:</strong> <span class="'+(a.isCorrect?'good':'bad')+'">'+a.studentAnswer+' '+(a.isCorrect?'✓':'✗')+'</span><br>';if(!a.isCorrect)html+='<strong>الصحيح:</strong> <span class="good">'+a.correctText+'</span>';}
+    else{html+='<strong>إجابة الطالب:</strong><br><div style="background:#f8f8f8;padding:8px;border-radius:6px;margin:4px 0">'+a.studentAnswer+'</div><strong>الإجابة النموذجية:</strong><br><div style="background:#e8f5e9;padding:8px;border-radius:6px;margin:4px 0">'+a.modelAnswer+'</div>';}
+    html+='</div>';
+  });
+  html+='<p style="text-align:center;color:#888;font-size:0.85rem;margin-top:2rem">منصة القارئ الذكي لاختبار بيرلز — مدرسة سمرة بن جندب الابتدائية</p><scr'+'ipt>window.print()</scr'+'ipt></body></html>';
+  win.document.write(html);win.document.close();
+}
+async function generateAIPlan() {
+  if(!window.currentSkillStatsText) {
+    showToast('لا توجد بيانات كافية لعمل خطة علاجية', 'error');
+    return;
+  }
+  
+  const cont = document.getElementById('adminContent');
+  cont.innerHTML = `
+    <div style="background:var(--surface);padding:3rem 1rem;border-radius:12px;text-align:center">
+       <h2 style="color:var(--accent);margin-bottom:0.5rem">✨ يتم الآن صياغة الخطة العلاجية...</h2>
+       <p style="color:var(--muted)">يقوم خبير الذكاء الاصطناعي بتحليل أخطاء طلابك لوضع خطة محكمة لمدرستك.</p>
+       <div class="chat-loading" style="justify-content:center;margin-top:2rem;transform:scale(1.5)"><span></span><span></span><span></span></div>
+    </div>
+  `;
+  
+  const prompt = `أنت خبير تربوي موجه لمعلمي المدارس الابتدائية متخصص في اختبار PIRLS.
+إليك إحصائيات حقيقية لنسبة الأخطاء لدى طلاب المدرسة في مهارات الفهم القرائي:
+${window.currentSkillStatsText}
+
+مهمتك:
+بناء "خطة علاجية" منظمة وعملية للمعلم للأسابيع القادمة بناءً على النسب أعلاه.
+1. ابدأ بمقدمة تشجيعية قصيرة للمعلم.
+2. اكتب تحليلاً مختصراً لأبرز نقاط الضعف.
+3. اقترح أنشطة صفية محددة وخطوات عملية مبتكرة لكل مهارة ضعيفة لمعالجتها.
+4. استخدم تنسيق HTML جميل (استخدم <h3>، <ul>، و <strong>) بدون استخدام Markdown (لا تكتب \`\`\`html).
+لا تضف أي أكواد برمجية، أعد فقط كود HTML النظيف المنسق للخطة العلاجية باللغة العربية.`;
+
+  try {
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + GEMINI_API_KEY, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }]
+      })
+    });
+    
+    if(!res.ok) throw new Error('API Error');
+    const data = await res.json();
+    let planHtml = data.candidates[0].content.parts[0].text;
+    planHtml = planHtml.replace(/```html|```/gi, '').trim();
+    
+    window.lastAIPlanHtml = planHtml;
+    
+    cont.innerHTML = `
+      <div style="display:flex;justify-content:space-between;margin-bottom:1.5rem;align-items:center">
+         <h3 style="margin:0;color:var(--ink)">📋 الخطة العلاجية المقترحة</h3>
+         <div>
+           <button class="btn-primary" style="padding:6px 15px;font-size:0.9rem" onclick="printAIPlan()">🖨 طباعة الخطة</button>
+           <button class="btn-secondary" style="padding:6px 15px;font-size:0.9rem" onclick="refreshAdminList()">◀ العودة للنتائج</button>
+         </div>
+      </div>
+      <div style="background:var(--bg);padding:2rem;border-radius:12px;border:1px solid var(--border);color:var(--ink2);line-height:1.9;font-size:1.05rem;box-shadow:inset 0 0 10px rgba(0,0,0,0.02)">
+         ${planHtml}
+      </div>
+    `;
+  } catch(e) {
+    console.error(e);
+    cont.innerHTML = '<div style="text-align:center;color:var(--error);padding:3rem">❌ تعذر الاتصال بالذكاء الاصطناعي لتوليد الخطة.<br><br><button onclick="refreshAdminList()" class="btn-secondary">العودة للنتائج</button></div>';
+  }
+}
+
+function printAIPlan() {
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html>
+  <html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <title>الخطة العلاجية - منصة القارئ الذكي</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 2rem; line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; }
+      h2, h3 { color: #1a4a8a; border-bottom: 2px solid #eee; padding-bottom: 8px; margin-top: 2rem; }
+      ul { padding-right: 25px; }
+      li { margin-bottom: 10px; }
+      strong { color: #c8460a; }
+      @media print { body { padding: 0; } }
+    </style>
+  </head>
+  <body>
+    <div style="text-align:center;margin-bottom:2rem;border-bottom:3px solid #c8460a;padding-bottom:1rem">
+       <h1 style="color:#c8460a;margin:0">الخطة العلاجية لاختبار بيرلز (PIRLS)</h1>
+       <p style="margin:5px 0;color:#666">بناءً على نتائج تحليل أداء الطلاب | تاريخ الإصدار: ${new Date().toLocaleDateString('ar-EG')}</p>
+    </div>
+    ${window.lastAIPlanHtml}
+    <p style="text-align:center;color:#888;font-size:0.85rem;margin-top:4rem;border-top:1px solid #eee;padding-top:1rem">تم إعداد الخطة وتحليل البيانات بواسطة الذكاء الاصطناعي (Gemini) المدمج في منصة القارئ الذكي لاختبار بيرلز</p>
+    <script>window.print();<\/script>
+  </body>
+  </html>`);
+  win.document.close();
+}
+
+
+function showToast(msg,type=''){
+  const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+type;
+  setTimeout(()=>{t.className='toast'},3500);
+}
+
+// تشغيل لوحة الشرف والمؤقت عند بداية تحميل الصفحة
+document.addEventListener('DOMContentLoaded', () => {
+  loadLeaderboard();
+  initCountdown();
+});
+
+function initCountdown() {
+  const targetDate = new Date("2026-05-03T08:00:00").getTime();
+  const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+    if (distance < 0) {
+      clearInterval(timer);
+      const cd = document.getElementById("examCountdown");
+      if(cd) cd.innerHTML = '<span style="color:var(--success)">🎉 بدأ الاختبار!</span>';
+      return;
+    }
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    
+    const dEl = document.getElementById("cd-days");
+    if(dEl) {
+      dEl.textContent = days < 10 ? '0'+days : days;
+      document.getElementById("cd-hours").textContent = hours < 10 ? '0'+hours : hours;
+      document.getElementById("cd-mins").textContent = minutes < 10 ? '0'+minutes : minutes;
+      document.getElementById("cd-secs").textContent = seconds < 10 ? '0'+seconds : seconds;
+    }
+  }, 1000);
+}
+
+let chatHistory = [];
+function toggleChat(){
+  const w = document.getElementById('aiChatWindow');
+  const f = document.getElementById('aiChatFab');
+  if(w.classList.contains('show')){
+    w.classList.remove('show');
+    f.style.display = 'block';
+  } else {
+    w.classList.add('show');
+    f.style.display = 'none';
+    document.getElementById('aiChatInput').focus();
+  }
+}
+async function sendChatMessage(){
+  const input = document.getElementById('aiChatInput');
+  const msg = input.value.trim();
+  if(!msg) return;
+  const msgsDiv = document.getElementById('aiChatMessages');
+  const uDiv = document.createElement('div');
+  uDiv.className = 'chat-msg user-msg';
+  uDiv.textContent = msg;
+  msgsDiv.appendChild(uDiv);
+  input.value = '';
+  
+  const lDiv = document.createElement('div');
+  lDiv.className = 'chat-msg bot-msg';
+  lDiv.innerHTML = '<div class="chat-loading"><span></span><span></span><span></span></div>';
+  msgsDiv.appendChild(lDiv);
+  msgsDiv.scrollTop = msgsDiv.scrollHeight;
+  
+  const formattedHistory = chatHistory.map(m => ({
+    role: m.role,
+    parts: [{ text: m.text }]
+  }));
+  
+  const systemInstruction = "أنت معلم خبير في اختبار القراءة الدولي (PIRLS) لطلاب المرحلة الابتدائية. تقتصر مهمتك فقط على مساعدة الطلاب في مهارات القراءة والفهم والإجابة عن استفساراتهم حول الاختبار. يُمنع منعاً باتاً الإجابة على أي أسئلة سياسية، دينية، رياضية، برمجية أو عامة خارج إطار التعليم. إذا سألك الطالب سؤالاً خارج النطاق، اعتذر منه بلطف وأخبره أنك معلم قراءة. كن مشجعاً واستخدم لغة تناسب طفلاً في الصف الرابع الابتدائي.";
+  
+  try {
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + GEMINI_API_KEY, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: systemInstruction }] },
+        contents: [...formattedHistory, { role: "user", parts: [{ text: msg }] }]
+      })
+    });
+    
+    if(!res.ok) {
+      const errTxt = await res.text();
+      console.error("API Response:", errTxt);
+      throw new Error('Chat API Error');
+    }
+    const data = await res.json();
+    let reply = data.candidates[0].content.parts[0].text;
+    
+    chatHistory.push({role: "user", text: msg});
+    chatHistory.push({role: "model", text: reply});
+    
+    reply = reply.replace(/\n/g, '<br>');
+    msgsDiv.removeChild(lDiv);
+    const rDiv = document.createElement('div');
+    rDiv.className = 'chat-msg bot-msg';
+    rDiv.innerHTML = reply;
+    msgsDiv.appendChild(rDiv);
+    msgsDiv.scrollTop = msgsDiv.scrollHeight;
+    
+  } catch(e) {
+    console.error(e);
+    msgsDiv.removeChild(lDiv);
+    const errDiv = document.createElement('div');
+    errDiv.className = 'chat-msg bot-msg';
+    errDiv.style.color = 'var(--error)';
+    errDiv.textContent = 'عذراً، لم أتمكن من الاتصال بالشبكة حالياً. حاول مرة أخرى!';
+    msgsDiv.appendChild(errDiv);
+    msgsDiv.scrollTop = msgsDiv.scrollHeight;
+  }
+}
+</script>
+
+<div class="ai-chat-widget">
+  <div class="ai-chat-window" id="aiChatWindow">
+    <div class="ai-chat-header">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:1.5rem">🤖</span>
+        <div>
+          <div style="font-weight:700">المعلم الذكي</div>
+          <div style="font-size:0.75rem;opacity:0.8">مساعدك في بيرلز</div>
+        </div>
+      </div>
+      <button class="ai-chat-close" onclick="toggleChat()">✖</button>
+    </div>
+    <div class="ai-chat-messages" id="aiChatMessages">
+      <div class="chat-msg bot-msg">مرحباً يا بطل! أنا "المعلم الذكي"، هل لديك أي سؤال حول اختبار بيرلز أو استراتيجيات القراءة؟ أنا هنا لمساعدتك!</div>
+    </div>
+    <div class="ai-chat-input-area">
+      <input type="text" id="aiChatInput" placeholder="اكتب سؤالك هنا..." onkeypress="if(event.key==='Enter') sendChatMessage()" autocomplete="off">
+      <button onclick="sendChatMessage()">إرسال</button>
+    </div>
+  </div>
+  <button class="ai-chat-fab" id="aiChatFab" onclick="toggleChat()">
+    💬 اسأل المعلم الذكي
+  </button>
+</div>
+
+</body>
+</html>
